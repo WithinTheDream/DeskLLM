@@ -10,7 +10,7 @@ DeskLLM (formerly LocalMind AI) is an undergraduate Informatics thesis desktop a
 ## Key Features
 
 - **Fully Local Desktop App (Tauri v2 + React + FastAPI + llama.cpp):** Standalone Windows installer with bundled Python sidecar, dynamic loopback port, per-launch token authentication, single-instance lock, and zero orphan background processes.
-- **Native Frosted Glass UI & Appearance Controls:** Light, Dark, and System themes; optional Ambient Gradient background with intensity control; configurable Frosted Glass blur and Reduced Transparency mode; native `Ctrl + Scroll` / `Ctrl + +/-/0` application zoom (`75%–200%`).
+- **Native Frosted Glass UI, Bilingual EN/ID & Appearance Controls:** Full **English & Bahasa Indonesia** interface toggle; Light, Dark, and System themes; optional Ambient Gradient background with intensity control; configurable Frosted Glass blur and Reduced Transparency mode; native `Ctrl + Scroll` / `Ctrl + +/-/0` application zoom (`75%–200%`).
 - **Authorized Local Folder Access & Scoped RAG:** Offline multilingual embeddings (`intfloat/multilingual-e5-small`) + FAISS retrieval supporting individual document imports, one-time folder imports, and read-only **Linked Local Folders** with strict path/symlink boundary enforcement, sensitive-file exclusions, incremental mtime/SHA-256 sync, safe revocation, and per-conversation Knowledge Source selection.
 - **Reproducible Scientific Benchmarking:** Controlled 8-configuration factorial CLI runner (`E01`–`E08`), process-isolated RAM telemetry, paired Wilcoxon signed-rank analysis, Pareto frontier evaluation, and CSV/JSON export.
 

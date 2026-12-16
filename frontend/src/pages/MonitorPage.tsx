@@ -9,6 +9,7 @@ import {
   YAxis,
 } from "recharts";
 import { api } from "../services/api";
+import { useI18n } from "../i18n";
 import { StatusDot } from "../components/ui";
 import type { HardwareProfile, LiveTelemetry } from "../types/api";
 
@@ -20,6 +21,7 @@ interface SamplePoint {
 }
 
 export function MonitorPage() {
+  const { t } = useI18n();
   const [telemetry, setTelemetry] = useState<LiveTelemetry | null>(null);
   const [hardware, setHardware] = useState<HardwareProfile | null>(null);
   const [history, setHistory] = useState<SamplePoint[]>([]);
@@ -65,12 +67,12 @@ export function MonitorPage() {
   return (
     <div className="h-full overflow-y-auto px-8 py-6 max-w-[1040px] mx-auto space-y-7">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-[22px] font-semibold tracking-[-0.02em]">Performance</h1>
+        <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{t.monitor.title}</h1>
         <span className="text-[12px] inline-flex items-center gap-1.5" style={{ color: "var(--fg-muted)" }}>
           <StatusDot tone={telemetry?.inference_pid ? "ok" : "neutral"} />
           {telemetry?.active_model_id
             ? `${telemetry.active_model_id} (${telemetry.active_quantization}) · PID ${telemetry.inference_pid}`
-            : "Inference engine idle"}
+            : t.monitor.engineIdle}
         </span>
       </header>
 
@@ -81,7 +83,7 @@ export function MonitorPage() {
       >
         <div className="py-3.5 pr-4 space-y-0.5">
           <div className="text-[11.5px]" style={{ color: "var(--fg-muted)" }}>
-            System CPU
+            {t.monitor.systemCpu}
           </div>
           <div className="text-[20px] font-semibold font-mono tabular-nums">
             {telemetry ? `${telemetry.system_cpu_percent.toFixed(1)}%` : "—"}
@@ -93,7 +95,7 @@ export function MonitorPage() {
 
         <div className="py-3.5 sm:px-4 space-y-0.5">
           <div className="text-[11.5px]" style={{ color: "var(--fg-muted)" }}>
-            Model RAM (Isolated)
+            {t.monitor.modelRam}
           </div>
           <div className="text-[20px] font-semibold font-mono tabular-nums">
             {telemetry?.inference_rss_mb != null
@@ -103,41 +105,42 @@ export function MonitorPage() {
           <div className="text-[11px] font-mono" style={{ color: "var(--fg-muted)" }}>
             {telemetry?.inference_rss_mb != null
               ? `${telemetry.inference_rss_mb.toFixed(0)} MB · llama-server`
-              : "No model loaded"}
+              : t.monitor.noModelLoaded}
           </div>
         </div>
 
         <div className="py-3.5 sm:px-4 space-y-0.5">
           <div className="text-[11.5px]" style={{ color: "var(--fg-muted)" }}>
-            Backend & RAG RAM
+            {t.monitor.backendRam}
           </div>
           <div className="text-[20px] font-semibold font-mono tabular-nums">
             {telemetry ? `${telemetry.backend_rss_mb.toFixed(0)} MB` : "—"}
           </div>
           <div className="text-[11px] font-mono" style={{ color: "var(--fg-muted)" }}>
-            App total {totalAppMb.toFixed(0)} MB
+            {t.monitor.appTotal(totalAppMb.toFixed(0))}
           </div>
         </div>
 
         <div className="py-3.5 sm:px-4 space-y-0.5">
           <div className="text-[11.5px]" style={{ color: "var(--fg-muted)" }}>
-            System RAM
+            {t.monitor.systemRam}
           </div>
           <div className="text-[20px] font-semibold font-mono tabular-nums">
             {telemetry ? `${(telemetry.system_ram_used_mb / 1024).toFixed(2)} GB` : "—"}
           </div>
           <div className="text-[11px] font-mono" style={{ color: "var(--fg-muted)" }}>
             {telemetry
-              ? `${(telemetry.system_ram_available_mb / 1024).toFixed(1)} GB free of ${(
-                  telemetry.system_ram_total_mb / 1024
-                ).toFixed(1)} GB`
+              ? t.monitor.ramFreeOf(
+                  (telemetry.system_ram_available_mb / 1024).toFixed(1),
+                  (telemetry.system_ram_total_mb / 1024).toFixed(1)
+                )
               : "—"}
           </div>
         </div>
 
         <div className="py-3.5 sm:pl-4 space-y-0.5">
           <div className="text-[11.5px]" style={{ color: "var(--fg-muted)" }}>
-            GPU / VRAM
+            {t.monitor.gpuVram}
           </div>
           <div className="text-[20px] font-semibold font-mono tabular-nums">
             {telemetry?.gpu_vram_used_mb != null
@@ -146,10 +149,10 @@ export function MonitorPage() {
           </div>
           <div className="text-[11px] font-mono" style={{ color: "var(--fg-muted)" }}>
             {telemetry?.gpu_vram_total_mb != null
-              ? `of ${(telemetry.gpu_vram_total_mb / 1024).toFixed(1)} GB · ${
+              ? `/ ${(telemetry.gpu_vram_total_mb / 1024).toFixed(1)} GB · ${
                   telemetry.gpu_utilization_percent ?? 0
                 }%`
-              : "CPU baseline"}
+              : t.monitor.cpuBaseline}
           </div>
         </div>
       </section>
@@ -158,9 +161,9 @@ export function MonitorPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-[13.5px] font-medium">Process Memory Footprint (GB)</h2>
+            <h2 className="text-[13.5px] font-medium">{t.monitor.chartMemTitle}</h2>
             <span className="text-[11.5px] font-mono" style={{ color: "var(--fg-muted)" }}>
-              Model vs. Backend/RAG
+              {t.monitor.chartMemSub}
             </span>
           </div>
           <div
@@ -195,7 +198,7 @@ export function MonitorPage() {
                 <Line
                   type="monotone"
                   dataKey="infRamGb"
-                  name="Model Process (GB)"
+                  name={t.monitor.seriesModel}
                   stroke="var(--chart-highlight)"
                   strokeWidth={1.75}
                   dot={false}
@@ -204,7 +207,7 @@ export function MonitorPage() {
                 <Line
                   type="monotone"
                   dataKey="beRamGb"
-                  name="Backend / RAG (GB)"
+                  name={t.monitor.seriesBackend}
                   stroke="var(--chart-secondary)"
                   strokeWidth={1.5}
                   dot={false}
@@ -217,9 +220,9 @@ export function MonitorPage() {
 
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-[13.5px] font-medium">System CPU Utilization (%)</h2>
+            <h2 className="text-[13.5px] font-medium">{t.monitor.chartCpuTitle}</h2>
             <span className="text-[11.5px] font-mono" style={{ color: "var(--fg-muted)" }}>
-              2s interval (pauses when hidden)
+              {t.monitor.chartCpuSub}
             </span>
           </div>
           <div
@@ -255,7 +258,7 @@ export function MonitorPage() {
                 <Line
                   type="monotone"
                   dataKey="sysCpu"
-                  name="System CPU (%)"
+                  name={t.monitor.seriesCpu}
                   stroke="var(--chart-primary)"
                   strokeWidth={1.75}
                   dot={false}
@@ -270,30 +273,30 @@ export function MonitorPage() {
       {/* Host Hardware Specification Table */}
       {hardware && (
         <section className="space-y-2">
-          <h2 className="text-[14px] font-medium">Host Hardware Profile</h2>
+          <h2 className="text-[14px] font-medium">{t.monitor.hardwareTitle}</h2>
           <dl
             className="hairline-divide border-y text-[12.5px]"
             style={{ borderColor: "var(--border-subtle)" }}
           >
             {[
               [
-                "Processor",
+                t.monitor.hwProcessor,
                 `${hardware.cpu_model} (${hardware.cpu_physical_cores} cores / ${hardware.cpu_logical_threads} threads)`,
               ],
-              ["System Memory", `${hardware.ram_total_gb} GB total (${hardware.ram_available_gb} GB free at snapshot)`],
+              [t.monitor.hwMemory, `${hardware.ram_total_gb} GB (${hardware.ram_available_gb} GB ${t.models.free})`],
               [
-                "Graphics",
+                t.monitor.hwGraphics,
                 hardware.gpus.length > 0
                   ? `${hardware.gpus[0].name} (${(hardware.gpus[0].vram_total_mb / 1024).toFixed(1)} GB VRAM · Driver ${hardware.gpus[0].driver_version ?? "—"})`
-                  : "CPU-only environment",
+                  : t.monitor.hwCpuOnly,
               ],
               [
-                "Operating System",
+                t.monitor.hwOs,
                 `${hardware.os_name} ${hardware.os_release} (${hardware.architecture}) · Python ${hardware.python_version}`,
               ],
               [
-                "Workspace Disk",
-                `${hardware.workspace_disk.mount_point} ${hardware.workspace_disk.free_gb} GB free / ${hardware.workspace_disk.total_gb} GB total`,
+                t.monitor.hwDisk,
+                `${hardware.workspace_disk.mount_point} ${hardware.workspace_disk.free_gb} GB / ${hardware.workspace_disk.total_gb} GB`,
               ],
             ].map(([label, value]) => (
               <div key={label} className="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">

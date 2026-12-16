@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { api } from "../services/api";
+import { useI18n } from "../i18n";
 import {
   isTauriDesktop,
   openFolderInExplorer,
@@ -45,6 +46,7 @@ const DEFAULT_EXCLUDED_DIRS = ".git, node_modules, .venv, venv, __pycache__, dis
 const DEFAULT_EXCLUDED_PATTERNS = ".env, .env.*, *.pem, *.key, *secret*, *credential*, *.exe, *.dll, *.gguf, *.tmp, ~$*";
 
 export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPageProps) {
+  const { t } = useI18n();
   const [tab, setTab] = useState<"documents" | "folders">("documents");
   const [docs, setDocs] = useState<DocumentRecord[]>([]);
   const [folders, setFolders] = useState<LinkedFolderRecord[]>([]);
@@ -404,10 +406,9 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {/* Header & Add Source Dropdown */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-[22px] font-semibold tracking-[-0.02em]">Knowledge Base</h1>
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{t.docs.title}</h1>
           <span className="text-[12px] font-mono tabular-nums" style={{ color: "var(--fg-muted)" }}>
-            {totalIndexedDocs} indexed · {folders.length} linked{" "}
-            {folders.length === 1 ? "folder" : "folders"}
+            {t.docs.summary(totalIndexedDocs, folders.length)}
           </span>
         </div>
 
@@ -425,7 +426,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
               ) : (
                 <Plus className="w-3.5 h-3.5" />
               )}
-              Add Source
+              {t.docs.addSource}
               <ChevronDown className="w-3 h-3" />
             </Button>
 
@@ -440,9 +441,9 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                 >
                   <FileText className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--fg-secondary)" }} />
                   <div>
-                    <div className="text-[12.5px] font-medium">Import Files</div>
+                    <div className="text-[12.5px] font-medium">{t.docs.importFiles}</div>
                     <div className="text-[11px]" style={{ color: "var(--fg-muted)" }}>
-                      Add individual PDF, DOCX, TXT, MD, CSV, or JSON files.
+                      {t.docs.importFilesDesc}
                     </div>
                   </div>
                 </button>
@@ -455,9 +456,9 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                 >
                   <FolderInput className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--fg-secondary)" }} />
                   <div>
-                    <div className="text-[12.5px] font-medium">Import Folder (One-Time)</div>
+                    <div className="text-[12.5px] font-medium">{t.docs.importFolderOnce}</div>
                     <div className="text-[11px]" style={{ color: "var(--fg-muted)" }}>
-                      Discover & index supported files once without linking.
+                      {t.docs.importFolderOnceDesc}
                     </div>
                   </div>
                 </button>
@@ -470,9 +471,9 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                 >
                   <FolderPlus className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--fg-secondary)" }} />
                   <div>
-                    <div className="text-[12.5px] font-medium">Link Local Folder</div>
+                    <div className="text-[12.5px] font-medium">{t.docs.linkLocalFolder}</div>
                     <div className="text-[11px]" style={{ color: "var(--fg-muted)" }}>
-                      Authorize read-only incremental sync in place.
+                      {t.docs.linkLocalFolderDesc}
                     </div>
                   </div>
                 </button>
@@ -487,7 +488,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
             disabled={busy || totalIndexedDocs === 0}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${busy ? "animate-spin" : ""}`} />
-            Rebuild Index
+            {t.docs.rebuildIndex}
           </Button>
         </div>
       </header>
@@ -498,8 +499,8 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
           value={tab}
           onChange={setTab}
           options={[
-            { value: "documents", label: `Documents (${docs.length})` },
-            { value: "folders", label: `Linked Folders (${folders.length})` },
+            { value: "documents", label: t.docs.tabDocuments(docs.length) },
+            { value: "folders", label: t.docs.tabFolders(folders.length) },
           ]}
         />
 
@@ -516,7 +517,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Semantic search across indexed sources..."
+              placeholder={t.docs.searchPlaceholder}
               className="flex-1 bg-transparent text-[12.5px] outline-none"
             />
             {query && (
@@ -535,7 +536,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
             )}
           </div>
           <Button type="submit" variant="secondary" size="sm" disabled={searching || totalIndexedDocs === 0}>
-            {searching ? "..." : "Search"}
+            {searching ? "..." : t.common.search}
           </Button>
         </form>
       </div>
@@ -551,7 +552,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
             onClick={() => setError(null)}
             className="text-[11.5px] underline cursor-pointer shrink-0"
           >
-            Dismiss
+            {t.common.dismiss}
           </button>
         </div>
       )}
@@ -560,19 +561,19 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {hits !== null && (
         <section className="border-y py-4 space-y-3" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="flex items-center justify-between">
-            <h2 className="text-[13px] font-medium">Search Results ({hits.length})</h2>
+            <h2 className="text-[13px] font-medium">{t.docs.searchResults(hits.length)}</h2>
             <button
               type="button"
               onClick={() => setHits(null)}
               className="text-[12px] cursor-pointer"
               style={{ color: "var(--fg-muted)" }}
             >
-              Close
+              {t.common.close}
             </button>
           </div>
           {hits.length === 0 ? (
             <p className="text-[12.5px]" style={{ color: "var(--fg-muted)" }}>
-              No matching passages found.
+              {t.docs.noSearchMatches}
             </p>
           ) : (
             <div className="hairline-divide">
@@ -606,14 +607,13 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
         <section>
           {loading ? (
             <p className="py-10 text-[13px]" style={{ color: "var(--fg-muted)" }}>
-              Loading documents...
+              {t.docs.loadingDocs}
             </p>
           ) : docs.length === 0 ? (
             <div className="py-14 text-center space-y-2 border-y" style={{ borderColor: "var(--border-subtle)" }}>
-              <p className="text-[14px] font-medium">No individually imported documents</p>
+              <p className="text-[14px] font-medium">{t.docs.noDocsTitle}</p>
               <p className="text-[12.5px] max-w-md mx-auto" style={{ color: "var(--fg-muted)" }}>
-                Use <strong>Add Source</strong> to import individual files, perform a one-time folder
-                import, or authorize a linked local folder.
+                {t.docs.noDocsHint}
               </p>
             </div>
           ) : (
@@ -624,13 +624,13 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                     className="border-b text-[11.5px]"
                     style={{ borderColor: "var(--border-subtle)", color: "var(--fg-muted)" }}
                   >
-                    <th className="py-2 pr-4 font-medium">Name</th>
-                    <th className="py-2 px-3 font-medium">Type</th>
-                    <th className="py-2 px-3 font-medium">Size</th>
-                    <th className="py-2 px-3 font-medium">Chunks</th>
-                    <th className="py-2 px-3 font-medium">Status</th>
-                    <th className="py-2 px-3 font-medium">Imported</th>
-                    <th className="py-2 pl-3 text-right font-medium">Actions</th>
+                    <th className="py-2 pr-4 font-medium">{t.docs.colName}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colType}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colSize}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colChunks}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colStatus}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colImported}</th>
+                    <th className="py-2 pl-3 text-right font-medium">{t.docs.colActions}</th>
                   </tr>
                 </thead>
                 <tbody className="hairline-divide text-[13px]">
@@ -660,7 +660,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                       <td className="py-2.5 px-3 text-[12px]">
                         <span className="inline-flex items-center gap-1.5">
                           <StatusDot tone="ok" />
-                          <span style={{ color: "var(--fg-secondary)" }}>Indexed</span>
+                          <span style={{ color: "var(--fg-secondary)" }}>{t.docs.statusIndexed}</span>
                         </span>
                       </td>
                       <td className="py-2.5 px-3 font-mono text-[11.5px] tabular-nums" style={{ color: "var(--fg-muted)" }}>
@@ -671,7 +671,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                           <button
                             type="button"
                             onClick={() => setDetailDoc(doc)}
-                            title="Document metadata"
+                            title={t.docs.docMetadataTip}
                             className="p-1.5 rounded-[6px] cursor-pointer"
                             style={{ color: "var(--fg-muted)" }}
                           >
@@ -680,7 +680,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                           <button
                             type="button"
                             onClick={() => void handleDeleteDoc(doc)}
-                            title="Delete document"
+                            title={t.docs.deleteDocTip}
                             className="p-1.5 rounded-[6px] cursor-pointer"
                             style={{ color: "var(--fg-muted)" }}
                           >
@@ -702,15 +702,14 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
         <section>
           {folders.length === 0 ? (
             <div className="py-14 text-center space-y-2 border-y" style={{ borderColor: "var(--border-subtle)" }}>
-              <p className="text-[14px] font-medium">No linked folders authorized</p>
+              <p className="text-[14px] font-medium">{t.docs.noFoldersTitle}</p>
               <p className="text-[12.5px] max-w-md mx-auto" style={{ color: "var(--fg-muted)" }}>
-                DeskLLM never scans your computer automatically. Authorize a specific local folder
-                (read-only) to index documents in place with incremental synchronization.
+                {t.docs.noFoldersHint}
               </p>
               <div className="pt-2">
                 <Button variant="secondary" size="sm" onClick={() => void handleStartFolderFlow("link")}>
                   <FolderPlus className="w-3.5 h-3.5" />
-                  Link Local Folder
+                  {t.docs.linkLocalFolder}
                 </Button>
               </div>
             </div>
@@ -722,11 +721,11 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                     className="border-b text-[11.5px]"
                     style={{ borderColor: "var(--border-subtle)", color: "var(--fg-muted)" }}
                   >
-                    <th className="py-2 pr-4 font-medium">Folder</th>
-                    <th className="py-2 px-3 font-medium">Indexed / Found</th>
-                    <th className="py-2 px-3 font-medium">Status</th>
-                    <th className="py-2 px-3 font-medium">Last Scan</th>
-                    <th className="py-2 pl-3 text-right font-medium">Actions</th>
+                    <th className="py-2 pr-4 font-medium">{t.docs.colFolder}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colIndexedFound}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colStatus}</th>
+                    <th className="py-2 px-3 font-medium">{t.docs.colLastScan}</th>
+                    <th className="py-2 pl-3 text-right font-medium">{t.docs.colActions}</th>
                   </tr>
                 </thead>
                 <tbody className="hairline-divide text-[13px]">
@@ -767,8 +766,18 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                         <td className="py-3 px-3 text-[12px]">
                           <span className="inline-flex items-center gap-1.5">
                             <StatusDot tone={statusTone} />
-                            <span className="capitalize" style={{ color: "var(--fg-secondary)" }}>
-                              {isSyncing ? "Syncing" : fld.status}
+                            <span style={{ color: "var(--fg-secondary)" }}>
+                              {isSyncing
+                                ? t.docs.statusSyncing
+                                : fld.status === "synced"
+                                ? t.docs.statusSynced
+                                : fld.status === "paused"
+                                ? t.docs.statusPaused
+                                : fld.status === "missing"
+                                ? t.docs.statusMissing
+                                : fld.status === "error"
+                                ? t.docs.statusError
+                                : t.docs.statusIdle}
                             </span>
                           </span>
                         </td>
@@ -781,7 +790,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                               type="button"
                               onClick={() => void handleRescanFolder(fld)}
                               disabled={isSyncing}
-                              title="Incremental rescan"
+                              title={t.docs.tipRescan}
                               className="p-1.5 rounded-[6px] cursor-pointer"
                               style={{ color: "var(--fg-secondary)" }}
                             >
@@ -790,7 +799,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                             <button
                               type="button"
                               onClick={() => void handleTogglePauseFolder(fld)}
-                              title={fld.paused ? "Resume sync" : "Pause sync"}
+                              title={fld.paused ? t.docs.tipResume : t.docs.tipPause}
                               className="p-1.5 rounded-[6px] cursor-pointer"
                               style={{ color: "var(--fg-muted)" }}
                             >
@@ -799,7 +808,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                             <button
                               type="button"
                               onClick={() => void handleViewFolderDocs(fld)}
-                              title="View indexed documents"
+                              title={t.docs.tipViewDocs}
                               className="p-1.5 rounded-[6px] cursor-pointer"
                               style={{ color: "var(--fg-muted)" }}
                             >
@@ -808,7 +817,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                             <button
                               type="button"
                               onClick={() => handleOpenEditExclusions(fld)}
-                              title="Configure exclusions"
+                              title={t.docs.tipExclusions}
                               className="p-1.5 rounded-[6px] cursor-pointer"
                               style={{ color: "var(--fg-muted)" }}
                             >
@@ -818,7 +827,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                               <button
                                 type="button"
                                 onClick={() => void openFolderInExplorer(fld.root_path)}
-                                title="Open folder in file explorer"
+                                title={t.docs.tipOpenExplorer}
                                 className="p-1.5 rounded-[6px] cursor-pointer"
                                 style={{ color: "var(--fg-muted)" }}
                               >
@@ -828,7 +837,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
                             <button
                               type="button"
                               onClick={() => setRevokingFolder(fld)}
-                              title="Revoke authorization"
+                              title={t.docs.tipRevoke}
                               className="p-1.5 rounded-[6px] cursor-pointer"
                               style={{ color: "var(--status-err)" }}
                             >
@@ -849,13 +858,13 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {/* Modal: Explicit Folder Authorization Confirmation */}
       <Modal
         open={linkModalPath !== null}
-        title="Authorize Local Folder"
-        subtitle="Grant read-only local indexing access to DeskLLM"
+        title={t.docs.authModalTitle}
+        subtitle={t.docs.authModalSub}
         onClose={() => setLinkModalPath(null)}
       >
         <div className="space-y-4 text-[12.5px]">
           <div className="space-y-1">
-            <div style={{ color: "var(--fg-muted)" }}>Selected Directory</div>
+            <div style={{ color: "var(--fg-muted)" }}>{t.docs.selectedDirectory}</div>
             <div
               className="rounded-[7px] p-2.5 font-mono text-[11.5px] break-all"
               style={{ backgroundColor: "var(--bg-elevated)" }}
@@ -865,22 +874,20 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
           </div>
 
           <p className="leading-relaxed" style={{ color: "var(--fg-secondary)" }}>
-            DeskLLM will request <strong>read-only</strong> access to scan and locally index
-            supported documents inside this folder. Original files stay in place and are never
-            modified or deleted. Unrelated sibling directories are not accessed.
+            {t.docs.authPermissionLead}
           </p>
 
           <div className="hairline-divide border-y" style={{ borderColor: "var(--border-subtle)" }}>
             <div className="py-2.5 flex items-center justify-between">
-              <span>Include subfolders</span>
-              <Toggle checked={linkSubfolders} onChange={setLinkSubfolders} label="Include subfolders" />
+              <span>{t.docs.includeSubfolders}</span>
+              <Toggle checked={linkSubfolders} onChange={setLinkSubfolders} label={t.docs.includeSubfolders} />
             </div>
             <div className="py-2.5 flex items-center justify-between">
-              <span>Automatic change detection (or manual sync only)</span>
-              <Toggle checked={linkAutoSync} onChange={setLinkAutoSync} label="Auto sync" />
+              <span>{t.docs.autoDetectChanges}</span>
+              <Toggle checked={linkAutoSync} onChange={setLinkAutoSync} label={t.docs.autoDetectChanges} />
             </div>
             <div className="py-2.5 flex items-center justify-between gap-4">
-              <span>Maximum file size (MB)</span>
+              <span>{t.docs.maxFileSizeMb}</span>
               <input
                 type="number"
                 min={1}
@@ -894,7 +901,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
           </div>
 
           <div className="space-y-1.5">
-            <div style={{ color: "var(--fg-muted)" }}>Supported File Types</div>
+            <div style={{ color: "var(--fg-muted)" }}>{t.docs.supportedTypes}</div>
             <div className="flex flex-wrap gap-1.5">
               {ALL_EXTS.map((ext) => {
                 const active = linkExts.includes(ext);
@@ -922,7 +929,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
           </div>
 
           <label className="block space-y-1">
-            <span style={{ color: "var(--fg-muted)" }}>Excluded Directories (comma-separated)</span>
+            <span style={{ color: "var(--fg-muted)" }}>{t.docs.excludedDirs}</span>
             <input
               type="text"
               value={linkExclDirs}
@@ -933,7 +940,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
           </label>
 
           <label className="block space-y-1">
-            <span style={{ color: "var(--fg-muted)" }}>Excluded File Patterns (secrets & binaries blocked by default)</span>
+            <span style={{ color: "var(--fg-muted)" }}>{t.docs.excludedPatterns}</span>
             <input
               type="text"
               value={linkExclPatterns}
@@ -945,7 +952,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
 
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="ghost" size="sm" onClick={() => setLinkModalPath(null)}>
-              Cancel
+              {t.common.cancel}
             </Button>
             <Button
               variant="primary"
@@ -953,7 +960,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
               disabled={busy || linkExts.length === 0}
               onClick={() => void handleConfirmLinkFolder()}
             >
-              {busy ? "Indexing..." : "Authorize & Index Folder"}
+              {busy ? t.docs.indexingBtn : t.docs.authorizeAndIndexBtn}
             </Button>
           </div>
         </div>
@@ -962,8 +969,8 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {/* Modal: One-Time Folder Import */}
       <Modal
         open={importFolderPath !== null}
-        title="One-Time Folder Import"
-        subtitle="Discover and index supported documents once without keeping the folder linked"
+        title={t.docs.oneTimeModalTitle}
+        subtitle={t.docs.oneTimeModalSub}
         onClose={() => setImportFolderPath(null)}
       >
         <div className="space-y-4 text-[12.5px]">
@@ -975,25 +982,25 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
           </div>
           <div className="hairline-divide border-y" style={{ borderColor: "var(--border-subtle)" }}>
             <div className="py-2.5 flex items-center justify-between">
-              <span>Include subfolders</span>
-              <Toggle checked={importSubfolders} onChange={setImportSubfolders} label="Include subfolders" />
+              <span>{t.docs.includeSubfolders}</span>
+              <Toggle checked={importSubfolders} onChange={setImportSubfolders} label={t.docs.includeSubfolders} />
             </div>
             <div className="py-2.5 flex items-center justify-between gap-4">
               <div>
-                <div>Copy files into DeskLLM storage</div>
+                <div>{t.docs.copyFilesLabel}</div>
                 <div className="text-[11px]" style={{ color: "var(--fg-muted)" }}>
-                  Off keeps references without duplicating large files on disk.
+                  {t.docs.copyFilesHint}
                 </div>
               </div>
-              <Toggle checked={importCopyFiles} onChange={setImportCopyFiles} label="Copy files" />
+              <Toggle checked={importCopyFiles} onChange={setImportCopyFiles} label={t.docs.copyFilesLabel} />
             </div>
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" size="sm" onClick={() => setImportFolderPath(null)}>
-              Cancel
+              {t.common.cancel}
             </Button>
             <Button variant="primary" size="sm" disabled={busy} onClick={() => void handleConfirmOneTimeImport()}>
-              {busy ? "Importing..." : "Import Folder"}
+              {busy ? t.docs.importingBtn : t.docs.importFolderBtn}
             </Button>
           </div>
         </div>
@@ -1002,13 +1009,13 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {/* Modal: View Indexed Documents Inside Linked Folder */}
       <Modal
         open={viewingFolder !== null}
-        title={viewingFolder ? `${viewingFolder.name} — Indexed Documents` : "Folder Documents"}
+        title={viewingFolder ? t.docs.folderDocsTitle(viewingFolder.name) : t.docs.colFolder}
         subtitle={viewingFolder?.root_path}
         onClose={() => setViewingFolder(null)}
       >
         {viewingFolderDocs.length === 0 ? (
           <p className="text-[12.5px]" style={{ color: "var(--fg-muted)" }}>
-            No supported documents indexed in this folder.
+            {t.docs.noFolderDocs}
           </p>
         ) : (
           <div className="hairline-divide text-[12.5px]">
@@ -1029,13 +1036,13 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {/* Modal: Edit Folder Exclusions */}
       <Modal
         open={editingFolder !== null}
-        title="Folder Exclusion Rules"
+        title={t.docs.exclusionsModalTitle}
         subtitle={editingFolder?.root_path}
         onClose={() => setEditingFolder(null)}
       >
         <div className="space-y-4 text-[12.5px]">
           <label className="block space-y-1">
-            <span style={{ color: "var(--fg-muted)" }}>Excluded Directories</span>
+            <span style={{ color: "var(--fg-muted)" }}>{t.docs.excludedDirsLabel}</span>
             <input
               type="text"
               value={editExcludedDirs}
@@ -1045,7 +1052,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
             />
           </label>
           <label className="block space-y-1">
-            <span style={{ color: "var(--fg-muted)" }}>Excluded File Patterns</span>
+            <span style={{ color: "var(--fg-muted)" }}>{t.docs.excludedPatternsLabel}</span>
             <input
               type="text"
               value={editExcludedPatterns}
@@ -1056,10 +1063,10 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
           </label>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" size="sm" onClick={() => setEditingFolder(null)}>
-              Cancel
+              {t.common.cancel}
             </Button>
             <Button variant="primary" size="sm" disabled={busy} onClick={() => void handleSaveExclusions()}>
-              Save Rules
+              {t.docs.saveRulesBtn}
             </Button>
           </div>
         </div>
@@ -1068,25 +1075,21 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {/* Modal: Revoke Linked Folder Confirmation */}
       <Modal
         open={revokingFolder !== null}
-        title="Revoke Folder Authorization?"
+        title={t.docs.revokeModalTitle}
         subtitle={revokingFolder?.name}
         onClose={() => setRevokingFolder(null)}
       >
         <div className="space-y-4 text-[12.5px]">
           <div className="flex items-start gap-2.5 leading-relaxed" style={{ color: "var(--fg-secondary)" }}>
             <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--status-warn)" }} />
-            <div>
-              Revoking removes DeskLLM&apos;s stored authorization, indexed chunks, and embeddings
-              for this folder. <strong>Your original files on disk will not be deleted or modified.</strong>{" "}
-              Past chat messages that already cited passages remain in your local conversation history.
-            </div>
+            <div>{t.docs.revokeWarningBody}</div>
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" size="sm" onClick={() => setRevokingFolder(null)}>
-              Cancel
+              {t.common.cancel}
             </Button>
             <Button variant="danger" size="sm" disabled={busy} onClick={() => void handleConfirmRevoke()}>
-              Revoke Access
+              {t.docs.revokeBtn}
             </Button>
           </div>
         </div>
@@ -1095,19 +1098,19 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
       {/* Modal: Individual Document Metadata */}
       <Modal
         open={detailDoc !== null}
-        title={detailDoc?.title ?? "Document Details"}
+        title={detailDoc?.title ?? t.docs.docDetailsTitle}
         subtitle={detailDoc?.filename}
         onClose={() => setDetailDoc(null)}
       >
         {detailDoc && (
           <dl className="hairline-divide text-[12.5px]">
             {[
-              ["File Type", detailDoc.file_type.toUpperCase()],
-              ["File Size", `${(detailDoc.file_size_bytes / 1024).toFixed(1)} KB`],
-              ["Pages", String(detailDoc.page_count)],
-              ["Characters", detailDoc.char_count.toLocaleString()],
-              ["Indexed Chunks", String(detailDoc.chunk_count)],
-              ["Source", detailDoc.source || "Local Import"],
+              [t.docs.metaFileType, detailDoc.file_type.toUpperCase()],
+              [t.docs.metaFileSize, `${(detailDoc.file_size_bytes / 1024).toFixed(1)} KB`],
+              [t.docs.metaPages, String(detailDoc.page_count)],
+              [t.docs.metaChars, detailDoc.char_count.toLocaleString()],
+              [t.docs.metaChunks, String(detailDoc.chunk_count)],
+              [t.docs.metaSource, detailDoc.source || t.docs.localImport],
               ["SHA-256", detailDoc.sha256],
             ].map(([label, val]) => (
               <div key={label} className="py-2 flex justify-between gap-4">
@@ -1116,7 +1119,7 @@ export function DocumentsPage({ onDocumentsChanged, onNotify }: DocumentsPagePro
               </div>
             ))}
             <div className="py-2 space-y-1">
-              <dt style={{ color: "var(--fg-muted)" }}>File Location</dt>
+              <dt style={{ color: "var(--fg-muted)" }}>{t.docs.metaLocation}</dt>
               <dd
                 className="font-mono text-[11px] break-all rounded-[6px] p-2"
                 style={{ backgroundColor: "var(--bg-elevated)", color: "var(--fg-secondary)" }}

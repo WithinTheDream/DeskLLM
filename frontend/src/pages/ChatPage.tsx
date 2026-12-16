@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { api, streamChatMessage } from "../services/api";
 import { isTauriDesktop, pickLocalDocuments } from "../services/desktop";
+import { useI18n } from "../i18n";
 import {
   Button,
   DropdownSelect,
@@ -58,6 +59,7 @@ export function ChatPage({
   onRefreshGlobal,
   onNotify,
 }: ChatPageProps) {
+  const { t } = useI18n();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(() =>
@@ -146,7 +148,7 @@ export function ChatPage({
   }, [messages, streamText]);
 
   const handleNewChat = async () => {
-    const conv = await api.createConversation("New Chat");
+    const conv = await api.createConversation(t.chat.newChatTitle);
     await loadConversations(false);
     setActiveConvId(conv.conversation_id);
     setMessages([]);
@@ -168,7 +170,7 @@ export function ChatPage({
     await api.clearConversation(activeConvId);
     setMessages([]);
     await loadConversations(false);
-    onNotify("ok", "Conversation cleared.");
+    onNotify("ok", t.chat.conversationCleared);
   };
 
   const handleQuickModelSwitch = async (modelId: string) => {
@@ -178,7 +180,7 @@ export function ChatPage({
     try {
       const res = await api.loadModel(modelId);
       onRefreshGlobal();
-      onNotify("ok", `Loaded ${modelId} (${res.load_time_ms.toFixed(0)} ms).`);
+      onNotify("ok", t.chat.loadedModelToast(modelId, res.load_time_ms.toFixed(0)));
     } catch (e) {
       setErrorMsg(e instanceof Error ? e.message : "Failed to load model.");
     } finally {
@@ -198,8 +200,8 @@ export function ChatPage({
           onNotify(
             res.duplicate ? "warn" : "ok",
             res.duplicate
-              ? `"${res.document.filename}" is already indexed.`
-              : `Indexed "${res.document.filename}" (${res.document.chunk_count} chunks).`
+              ? t.chat.alreadyIndexedToast(res.document.filename)
+              : t.chat.indexedToast(res.document.filename, res.document.chunk_count)
           );
         }
         onRefreshGlobal();
@@ -226,8 +228,8 @@ export function ChatPage({
       onNotify(
         res.duplicate ? "warn" : "ok",
         res.duplicate
-          ? `"${res.document.filename}" is already indexed.`
-          : `Indexed "${res.document.filename}" (${res.document.chunk_count} chunks).`
+          ? t.chat.alreadyIndexedToast(res.document.filename)
+          : t.chat.indexedToast(res.document.filename, res.document.chunk_count)
       );
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Upload failed.");
@@ -247,14 +249,14 @@ export function ChatPage({
 
   const scopeSummaryLabel =
     scope.mode === "none"
-      ? "General chat"
+      ? t.chat.generalChat
       : documentsCount === 0
-      ? "RAG unavailable — no indexed documents"
+      ? t.chat.ragUnavailable
       : scope.mode === "all"
-      ? `All sources · ${documentsCount} ${documentsCount === 1 ? "doc" : "docs"}`
+      ? t.chat.allSources(documentsCount)
       : selectedCount === 0
-      ? "Select sources..."
-      : `${selectedCount} selected ${selectedCount === 1 ? "source" : "sources"}`;
+      ? t.chat.selectSources
+      : t.chat.selectedSources(selectedCount);
 
   const scopeTone: "ok" | "warn" | "neutral" =
     scope.mode === "none"
@@ -409,14 +411,14 @@ export function ChatPage({
             style={{ borderColor: "var(--border-subtle)" }}
           >
             <span className="text-[12.5px] font-medium" style={{ color: "var(--fg-secondary)" }}>
-              Conversations
+              {t.chat.conversations}
             </span>
             <div className="flex items-center gap-0.5">
               <button
                 type="button"
                 onClick={() => void handleNewChat()}
-                title="New conversation"
-                aria-label="New conversation"
+                title={t.chat.newConversation}
+                aria-label={t.chat.newConversation}
                 className="p-1.5 rounded-[6px] transition-colors cursor-pointer"
                 style={{ color: "var(--fg-secondary)" }}
               >
@@ -425,8 +427,8 @@ export function ChatPage({
               <button
                 type="button"
                 onClick={() => setShowHistory(false)}
-                title="Close panel"
-                aria-label="Close conversations panel"
+                title={t.chat.closePanel}
+                aria-label={t.chat.closePanel}
                 className="lg:hidden p-1.5 rounded-[6px] cursor-pointer"
                 style={{ color: "var(--fg-muted)" }}
               >
@@ -438,7 +440,7 @@ export function ChatPage({
           <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
             {conversations.length === 0 ? (
               <p className="text-[12px] px-2.5 py-6" style={{ color: "var(--fg-muted)" }}>
-                No conversations yet.
+                {t.chat.noConversations}
               </p>
             ) : (
               conversations.map((conv) => {
@@ -460,8 +462,8 @@ export function ChatPage({
                         e.stopPropagation();
                         void handleDeleteConv(conv.conversation_id);
                       }}
-                      title="Delete conversation"
-                      aria-label="Delete conversation"
+                      title={t.chat.deleteConversation}
+                      aria-label={t.chat.deleteConversation}
                       className="opacity-0 group-hover:opacity-100 p-1 rounded cursor-pointer"
                       style={{ color: "var(--fg-muted)" }}
                     >
@@ -486,7 +488,7 @@ export function ChatPage({
             <button
               type="button"
               onClick={() => setShowHistory((v) => !v)}
-              title={showHistory ? "Hide conversations" : "Show conversations"}
+              title={showHistory ? t.chat.hideConversations : t.chat.showConversations}
               aria-label="Toggle conversations panel"
               className="inline-flex p-1.5 rounded-[6px] cursor-pointer"
               style={{
@@ -499,10 +501,10 @@ export function ChatPage({
 
             {/* Accessible Custom Model Selector (Zero Windows WebView2 contrast bug) */}
             <DropdownSelect
-              ariaLabel="Active language model"
+              ariaLabel={t.chat.activeModelAria}
               disabled={switchingModel || streaming}
               value={activeModel?.model_id ?? ""}
-              placeholder={switchingModel ? "Loading model..." : "No model loaded"}
+              placeholder={switchingModel ? t.chat.loadingModel : t.chat.noModelLoaded}
               options={modelOptions}
               className="min-w-[180px] max-w-[240px]"
               onChange={(val) => void handleQuickModelSwitch(val)}
@@ -527,7 +529,7 @@ export function ChatPage({
                       ? "var(--fg-primary)"
                       : "var(--fg-muted)",
                 }}
-                title="Select knowledge sources for this conversation"
+                title={t.chat.selectKnowledgeTooltip}
               >
                 <StatusDot tone={scopeTone} />
                 <span className="truncate">{scopeSummaryLabel}</span>
@@ -539,13 +541,13 @@ export function ChatPage({
                   {[
                     {
                       mode: "none" as const,
-                      title: "No knowledge sources",
-                      desc: "General chat (bypass retrieval)",
+                      title: t.chat.noKnowledgeTitle,
+                      desc: t.chat.noKnowledgeDesc,
                     },
                     {
                       mode: "all" as const,
-                      title: "All authorized sources",
-                      desc: `${documentsCount} indexed document(s)`,
+                      title: t.chat.allAuthorizedTitle,
+                      desc: t.chat.allAuthorizedDesc(documentsCount),
                     },
                   ].map((opt) => {
                     const active = scope.mode === opt.mode;
@@ -576,7 +578,7 @@ export function ChatPage({
                   {(linkedFolders.length > 0 || standaloneDocs.length > 0) && (
                     <div className="border-t pt-1.5 mt-1 space-y-1" style={{ borderColor: "var(--border-subtle)" }}>
                       <div className="px-2 py-0.5 text-[11px] font-medium" style={{ color: "var(--fg-muted)" }}>
-                        Specific Authorized Sources
+                        {t.chat.specificSourcesHeading}
                       </div>
 
                       {linkedFolders.map((f) => {
@@ -637,15 +639,15 @@ export function ChatPage({
           <div className="flex items-center gap-1.5 shrink-0">
             {!activeModel && (
               <Button variant="ghost" size="sm" onClick={onGoToModels}>
-                Load Model
+                {t.chat.loadModelBtn}
               </Button>
             )}
             {activeConvId && messages.length > 0 && (
               <button
                 type="button"
                 onClick={() => void handleClearConv()}
-                title="Clear messages"
-                aria-label="Clear conversation messages"
+                title={t.chat.clearMessages}
+                aria-label={t.chat.clearMessages}
                 className="p-1.5 rounded-[6px] cursor-pointer"
                 style={{ color: "var(--fg-muted)" }}
               >
@@ -670,7 +672,7 @@ export function ChatPage({
                 onClick={() => setErrorMsg(null)}
                 className="text-[11.5px] underline cursor-pointer shrink-0"
               >
-                Dismiss
+                {t.common.dismiss}
               </button>
             </div>
           </div>
@@ -682,12 +684,12 @@ export function ChatPage({
             <div className="max-w-[520px] mx-auto mt-20 space-y-6">
               <div className="space-y-1.5">
                 <h1 className="text-[23px] font-semibold tracking-[-0.02em]">
-                  How can I help?
+                  {t.chat.howCanIHelp}
                 </h1>
                 <p className="text-[13px]" style={{ color: "var(--fg-muted)" }}>
                   {activeModel
-                    ? `${activeModel.display_name} (${activeModel.quantization}) ready locally.`
-                    : "Select or load a local GGUF model to begin."}
+                    ? t.chat.modelReadyLocally(activeModel.display_name, activeModel.quantization)
+                    : t.chat.selectModelToBegin}
                 </p>
               </div>
 
@@ -703,7 +705,7 @@ export function ChatPage({
                 >
                   <span className="flex items-center gap-2.5">
                     <ArrowUp className="w-4 h-4" strokeWidth={1.75} />
-                    Start a conversation
+                    {t.chat.actionStartConv}
                   </span>
                   <span className="text-[11.5px] font-mono" style={{ color: "var(--fg-muted)" }}>
                     Enter
@@ -717,7 +719,7 @@ export function ChatPage({
                 >
                   <span className="flex items-center gap-2.5">
                     <FileUp className="w-4 h-4" strokeWidth={1.75} />
-                    Analyze a local document
+                    {t.chat.actionAnalyzeDoc}
                   </span>
                   <span className="text-[11.5px]" style={{ color: "var(--fg-muted)" }}>
                     PDF, DOCX, TXT
@@ -731,10 +733,10 @@ export function ChatPage({
                 >
                   <span className="flex items-center gap-2.5">
                     <Search className="w-4 h-4" strokeWidth={1.75} />
-                    Manage documents & linked folders
+                    {t.chat.actionManageKb}
                   </span>
                   <span className="text-[11.5px] font-mono" style={{ color: "var(--fg-muted)" }}>
-                    {documentsCount} indexed
+                    {t.chat.indexedCount(documentsCount)}
                   </span>
                 </button>
               </div>
@@ -783,7 +785,7 @@ export function ChatPage({
                         ) : (
                           <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />
                         )}
-                        {copiedId === msg.message_id ? "Copied" : "Copy"}
+                        {copiedId === msg.message_id ? t.common.copied : t.common.copy}
                       </button>
 
                       {isLastAssistant && !streaming && (
@@ -793,7 +795,7 @@ export function ChatPage({
                           className="inline-flex items-center gap-1 hover:opacity-80 cursor-pointer"
                         >
                           <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} />
-                          Regenerate
+                          {t.chat.regenerate}
                         </button>
                       )}
 
@@ -810,7 +812,7 @@ export function ChatPage({
                           style={{ color: citesOpen ? "var(--fg-primary)" : "var(--fg-muted)" }}
                         >
                           <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
-                          Sources ({msg.citations.length})
+                          {t.chat.sources(msg.citations.length)}
                           {citesOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />}
                         </button>
                       )}
@@ -828,7 +830,7 @@ export function ChatPage({
                           style={{ color: metricsOpen ? "var(--fg-primary)" : "var(--fg-muted)" }}
                         >
                           <Activity className="w-3.5 h-3.5" strokeWidth={1.75} />
-                          Metrics
+                          {t.chat.metrics}
                           {metricsOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />}
                         </button>
                       )}
@@ -902,13 +904,13 @@ export function ChatPage({
                     <div className="inline-flex items-center gap-2 text-[12.5px]" style={{ color: "var(--fg-muted)" }}>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       {ragEffectivelyActive
-                        ? "Retrieving passages & running local inference..."
-                        : "Generating response locally..."}
+                        ? t.chat.retrievingAndInferring
+                        : t.chat.generatingLocally}
                     </div>
                   )}
                   {streamCitations.length > 0 && (
                     <p className="text-[11.5px] font-mono" style={{ color: "var(--fg-muted)" }}>
-                      Retrieved {streamCitations.length} passages in {streamRetrievalMs.toFixed(1)} ms
+                      {t.chat.retrievedPassages(streamCitations.length, streamRetrievalMs.toFixed(1))}
                     </p>
                   )}
                 </div>
@@ -938,8 +940,8 @@ export function ChatPage({
               type="button"
               onClick={() => void handleAttachClick()}
               disabled={uploading || streaming}
-              title="Attach local document"
-              aria-label="Attach local document"
+              title={t.chat.attachDocument}
+              aria-label={t.chat.attachDocument}
               className="p-2 rounded-[7px] transition-colors cursor-pointer disabled:opacity-40"
               style={{ color: "var(--fg-secondary)" }}
             >
@@ -963,8 +965,8 @@ export function ChatPage({
               }}
               placeholder={
                 ragEffectivelyActive
-                  ? "Ask DeskLLM about your selected knowledge sources..."
-                  : "Message DeskLLM..."
+                  ? t.chat.placeholderRag
+                  : t.chat.placeholderGeneral
               }
               className="flex-1 resize-none bg-transparent py-1.5 px-1 text-[13.5px] outline-none focus-visible:outline-none max-h-36"
               style={{ color: "var(--fg-primary)" }}
@@ -973,7 +975,7 @@ export function ChatPage({
             {streaming ? (
               <Button variant="danger" size="sm" onClick={handleStop} className="h-8 px-3">
                 <Square className="w-3.5 h-3.5" />
-                Stop
+                {t.chat.stop}
               </Button>
             ) : (
               <Button
@@ -982,7 +984,7 @@ export function ChatPage({
                 onClick={() => void executeSend(input)}
                 disabled={!input.trim() || !activeModel}
                 className="h-8 px-3"
-                aria-label="Send message"
+                aria-label={t.chat.sendMessage}
               >
                 <ArrowUp className="w-4 h-4" strokeWidth={2} />
               </Button>

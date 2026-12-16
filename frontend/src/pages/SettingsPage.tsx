@@ -7,6 +7,7 @@ import {
   type BackgroundStyle,
   type ThemeMode,
 } from "../hooks/useAppearance";
+import { useI18n, type Language } from "../i18n";
 import {
   Button,
   DropdownSelect,
@@ -67,6 +68,7 @@ function SettingRow({
 }
 
 export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
+  const { lang, setLang, t } = useI18n();
   const [prefs, setPrefs] = useState<AppPreferences | null>(null);
   const [storage, setStorage] = useState<StoragePathsConfig | null>(null);
   const [saving, setSaving] = useState(false);
@@ -82,7 +84,7 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
     try {
       const updated = await api.saveSettings(prefs);
       setPrefs(updated);
-      onNotify("ok", "Preferences saved.");
+      onNotify("ok", t.settings.savedToast);
     } catch (e) {
       onNotify("err", e instanceof Error ? e.message : "Failed to save settings.");
     } finally {
@@ -114,72 +116,93 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
   return (
     <div className="h-full overflow-y-auto px-6 sm:px-8 py-6 max-w-[780px] mx-auto space-y-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[22px] font-semibold tracking-[-0.02em]">Settings</h1>
+        <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{t.settings.title}</h1>
         {prefs && (
           <Button variant="primary" size="sm" onClick={() => void handleSave()} disabled={saving}>
             <Save className="w-3.5 h-3.5" />
-            {saving ? "Saving..." : "Save Defaults"}
+            {saving ? t.settings.saving : t.settings.saveDefaults}
           </Button>
         )}
       </header>
 
+      {/* General: Language */}
+      <section className="space-y-1">
+        <h2 className="text-[14px] font-semibold pb-1">{t.settings.generalTitle}</h2>
+        <div className="hairline-divide border-y" style={{ borderColor: "var(--border-subtle)" }}>
+          <SettingRow
+            label={t.settings.languageLabel}
+            hint={t.settings.languageHint}
+            control={
+              <SegmentedControl<Language>
+                value={lang}
+                onChange={setLang}
+                options={[
+                  { value: "en", label: "English" },
+                  { value: "id", label: "Bahasa Indonesia" },
+                ]}
+              />
+            }
+          />
+        </div>
+      </section>
+
       {/* Appearance & Ambient Background & Interface Scale */}
       <section className="space-y-1">
         <div className="flex items-center justify-between pb-1">
-          <h2 className="text-[14px] font-semibold">Appearance</h2>
+          <h2 className="text-[14px] font-semibold">{t.settings.appearanceTitle}</h2>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => {
               appearance.resetAppearance();
-              onNotify("ok", "Appearance restored to defaults.");
+              onNotify("ok", t.settings.resetAppearanceToast);
             }}
           >
             <RotateCcw className="w-3 h-3" />
-            Reset Appearance
+            {t.settings.resetAppearance}
           </Button>
         </div>
 
         <div className="hairline-divide border-y" style={{ borderColor: "var(--border-subtle)" }}>
           <SettingRow
-            label="Theme"
-            hint="Follow system appearance or lock Light / Dark mode."
+            label={t.settings.themeLabel}
+            hint={t.settings.themeHint}
             control={
               <SegmentedControl<ThemeMode>
                 value={appearance.theme}
                 onChange={appearance.setTheme}
                 options={[
-                  { value: "light", label: "Light" },
-                  { value: "dark", label: "Dark" },
-                  { value: "system", label: "System" },
+                  { value: "light", label: t.settings.themeLight },
+                  { value: "dark", label: t.settings.themeDark },
+                  { value: "system", label: t.settings.themeSystem },
                 ]}
               />
             }
           />
 
           <SettingRow
-            label="Background Style"
-            hint="Subtle diffused slate atmosphere or flat neutral solid background."
+            label={t.settings.bgStyleLabel}
+            hint={t.settings.bgStyleHint}
             control={
               <SegmentedControl<BackgroundStyle>
                 value={appearance.backgroundStyle}
                 onChange={appearance.setBackgroundStyle}
                 options={[
-                  { value: "solid", label: "Solid" },
-                  { value: "ambient", label: "Ambient Gradient" },
+                  { value: "solid", label: t.settings.bgSolid },
+                  { value: "ambient", label: t.settings.bgAmbient },
                 ]}
               />
             }
           />
 
           <SettingRow
-            label="Gradient Intensity"
-            hint="Controls atmospheric illumination strength (0% hides gradient)."
+            label={t.settings.gradIntensityLabel}
+            hint={t.settings.gradIntensityHint}
             control={
               <div className="flex items-center gap-3">
                 <input
                   type="range"
-                  aria-label="Gradient Intensity"
+                  aria-label={t.settings.gradIntensityLabel}
                   min={0}
                   max={100}
                   step={5}
@@ -199,8 +222,8 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
           />
 
           <SettingRow
-            label="Glass Effect"
-            hint="Apply subtle translucency to sidebar, toolbars, composer, and dialogs."
+            label={t.settings.glassLabel}
+            hint={t.settings.glassHint}
             control={
               <Toggle
                 checked={appearance.glassEnabled && !appearance.reducedTransparency}
@@ -210,19 +233,19 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
                     appearance.setReducedTransparency(false);
                   }
                 }}
-                label="Glass Effect"
+                label={t.settings.glassLabel}
               />
             }
           />
 
           <SettingRow
-            label="Blur Intensity"
-            hint="Adjust frosted glass Gaussian blur radius (0px–32px)."
+            label={t.settings.blurLabel}
+            hint={t.settings.blurHint}
             control={
               <div className="flex items-center gap-3">
                 <input
                   type="range"
-                  aria-label="Blur Intensity"
+                  aria-label={t.settings.blurLabel}
                   min={0}
                   max={32}
                   step={2}
@@ -242,20 +265,20 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
           />
 
           <SettingRow
-            label="Reduced Transparency"
-            hint="Use opaque surfaces and disable backdrop blur to minimize GPU compositing."
+            label={t.settings.reducedTransLabel}
+            hint={t.settings.reducedTransHint}
             control={
               <Toggle
                 checked={appearance.reducedTransparency}
                 onChange={appearance.setReducedTransparency}
-                label="Reduced Transparency"
+                label={t.settings.reducedTransLabel}
               />
             }
           />
 
           <SettingRow
-            label="Interface Scale"
-            hint="Ctrl + Scroll to adjust · Ctrl + 0 to reset (independent of Windows DPI)."
+            label={t.settings.scaleLabel}
+            hint={t.settings.scaleHint}
             control={
               <div className="flex flex-wrap items-center gap-1.5">
                 <Button
@@ -268,7 +291,7 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
                   <Minus className="w-3 h-3" />
                 </Button>
                 <DropdownSelect
-                  ariaLabel="Interface scale percentage"
+                  ariaLabel={t.settings.scaleLabel}
                   value={String(appearance.zoomPercent)}
                   align="right"
                   className="w-24"
@@ -293,7 +316,7 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
                     size="sm"
                     onClick={() => appearance.setZoomPercent(100, true)}
                   >
-                    Reset
+                    {t.common.reset}
                   </Button>
                 )}
               </div>
@@ -301,25 +324,25 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
           />
 
           <SettingRow
-            label="Reduced Motion"
-            hint="Minimize UI transitions and interface animations."
+            label={t.settings.reducedMotionLabel}
+            hint={t.settings.reducedMotionHint}
             control={
               <Toggle
                 checked={appearance.reducedMotion}
                 onChange={appearance.setReducedMotion}
-                label="Reduced Motion"
+                label={t.settings.reducedMotionLabel}
               />
             }
           />
 
           <SettingRow
-            label="Compact Sidebar"
-            hint="Start DeskLLM with the navigation sidebar collapsed to icons."
+            label={t.settings.compactSidebarLabel}
+            hint={t.settings.compactSidebarHint}
             control={
               <Toggle
                 checked={appearance.sidebarCollapsed}
                 onChange={appearance.setSidebarCollapsed}
-                label="Compact Sidebar"
+                label={t.settings.compactSidebarLabel}
               />
             }
           />
@@ -329,11 +352,11 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
       {/* AI & Inference */}
       {prefs && (
         <section className="space-y-1">
-          <h2 className="text-[14px] font-semibold pb-1">AI & Inference Defaults</h2>
+          <h2 className="text-[14px] font-semibold pb-1">{t.settings.aiDefaultsTitle}</h2>
           <div className="hairline-divide border-y" style={{ borderColor: "var(--border-subtle)" }}>
             <SettingRow
-              label="Context Window"
-              hint="Token capacity allocated in KV cache when loading a model."
+              label={t.settings.ctxWindowLabel}
+              hint={t.settings.ctxWindowHint}
               control={
                 <input
                   type="number"
@@ -350,7 +373,7 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
               }
             />
             <SettingRow
-              label="Maximum Output Tokens"
+              label={t.settings.maxTokensLabel}
               control={
                 <input
                   type="number"
@@ -367,8 +390,8 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
               }
             />
             <SettingRow
-              label="CPU Threads"
-              hint="Recommended: physical CPU core count for CPU-only baseline."
+              label={t.settings.cpuThreadsLabel}
+              hint={t.settings.cpuThreadsHint}
               control={
                 <input
                   type="number"
@@ -387,8 +410,8 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
               }
             />
             <SettingRow
-              label="Temperature & Seed"
-              hint="Use 0.0 temperature and fixed seed for deterministic research runs."
+              label={t.settings.tempSeedLabel}
+              hint={t.settings.tempSeedHint}
               control={
                 <div className="flex items-center gap-2">
                   <input
@@ -424,8 +447,8 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
               }
             />
             <SettingRow
-              label="Disable Thinking Mode"
-              hint="Prevents uncontrolled reasoning token inflation on Qwen3 models."
+              label={t.settings.disableThinkingLabel}
+              hint={t.settings.disableThinkingHint}
               control={
                 <Toggle
                   checked={prefs.inference.disable_thinking}
@@ -435,7 +458,7 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
                       inference: { ...prefs.inference, disable_thinking: v },
                     })
                   }
-                  label="Disable Thinking Mode"
+                  label={t.settings.disableThinkingLabel}
                 />
               }
             />
@@ -446,10 +469,10 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
       {/* Knowledge Base */}
       {prefs && (
         <section className="space-y-1">
-          <h2 className="text-[14px] font-semibold pb-1">Knowledge Base & RAG</h2>
+          <h2 className="text-[14px] font-semibold pb-1">{t.settings.kbRagTitle}</h2>
           <div className="hairline-divide border-y" style={{ borderColor: "var(--border-subtle)" }}>
             <SettingRow
-              label="Top-K Retrieved Passages"
+              label={t.settings.topKLabel}
               control={
                 <input
                   type="number"
@@ -465,8 +488,8 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
               }
             />
             <SettingRow
-              label="Chunk Size / Overlap (chars)"
-              hint="Applied when indexing newly imported documents or folders."
+              label={t.settings.chunkLabel}
+              hint={t.settings.chunkHint}
               control={
                 <div className="flex items-center gap-2">
                   <input
@@ -505,10 +528,10 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
       {/* Storage */}
       {storage && (
         <section className="space-y-1">
-          <h2 className="text-[14px] font-semibold pb-1">Storage</h2>
+          <h2 className="text-[14px] font-semibold pb-1">{t.settings.storageTitle}</h2>
           <div className="hairline-divide border-y" style={{ borderColor: "var(--border-subtle)" }}>
             <SettingRow
-              label="GGUF Models Directory"
+              label={t.settings.modelsDirLabel}
               hint={storage.models_dir}
               control={
                 <Button
@@ -517,12 +540,12 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
                   onClick={() => void handleChangeFolder("models_dir")}
                 >
                   <FolderOpen className="w-3.5 h-3.5" />
-                  Change
+                  {t.common.change}
                 </Button>
               }
             />
             <SettingRow
-              label="Offline Embedding Directory"
+              label={t.settings.embeddingDirLabel}
               hint={storage.embedding_model_dir}
               control={
                 <Button
@@ -531,12 +554,12 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
                   onClick={() => void handleChangeFolder("embedding_model_dir")}
                 >
                   <FolderOpen className="w-3.5 h-3.5" />
-                  Change
+                  {t.common.change}
                 </Button>
               }
             />
             <SettingRow
-              label="Application Data Directory"
+              label={t.settings.dataDirLabel}
               hint={storage.data_dir}
               control={
                 <span className="text-[11.5px] font-mono" style={{ color: "var(--fg-muted)" }}>
@@ -550,25 +573,22 @@ export function SettingsPage({ appearance, onNotify }: SettingsPageProps) {
 
       {/* About */}
       <section className="space-y-1 pb-6">
-        <h2 className="text-[14px] font-semibold pb-1">About DeskLLM</h2>
+        <h2 className="text-[14px] font-semibold pb-1">{t.settings.aboutTitle}</h2>
         <div
           className="hairline-divide border-y text-[12.5px]"
           style={{ borderColor: "var(--border-subtle)", color: "var(--fg-secondary)" }}
         >
           <div className="py-2.5 flex justify-between gap-4">
-            <span style={{ color: "var(--fg-muted)" }}>Application</span>
-            <span className="font-mono">DeskLLM v0.1.0 (Offline Desktop)</span>
+            <span style={{ color: "var(--fg-muted)" }}>{t.settings.aboutAppLabel}</span>
+            <span className="font-mono">{t.settings.aboutAppValue}</span>
           </div>
           <div className="py-2.5 flex justify-between gap-4">
-            <span style={{ color: "var(--fg-muted)" }}>Network Binding</span>
-            <span className="font-mono">127.0.0.1 loopback only · No cloud APIs</span>
+            <span style={{ color: "var(--fg-muted)" }}>{t.settings.aboutNetLabel}</span>
+            <span className="font-mono">{t.settings.aboutNetValue}</span>
           </div>
           <div className="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
-            <span style={{ color: "var(--fg-muted)" }}>Research Thesis</span>
-            <span className="sm:text-right max-w-md">
-              Optimization of Offline AI Assistants Using Model Quantization and
-              Retrieval-Augmented Generation on Consumer-Grade Hardware
-            </span>
+            <span style={{ color: "var(--fg-muted)" }}>{t.settings.aboutThesisLabel}</span>
+            <span className="sm:text-right max-w-md">{t.settings.aboutThesisValue}</span>
           </div>
         </div>
       </section>

@@ -14,10 +14,12 @@ import {
 } from "recharts";
 import { Download } from "lucide-react";
 import { api } from "../services/api";
+import { useI18n } from "../i18n";
 import { DropdownSelect, StatusDot } from "../components/ui";
 import type { ExperimentDetailResponse, ExperimentSummaryItem } from "../types/api";
 
 export function ResultsPage() {
+  const { t } = useI18n();
   const [experiments, setExperiments] = useState<ExperimentSummaryItem[]>([]);
   const [selectedId, setSelectedId] = useState("");
   const [detail, setDetail] = useState<ExperimentDetailResponse | null>(null);
@@ -73,23 +75,23 @@ export function ResultsPage() {
       {/* Workbench Header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[22px] font-semibold tracking-[-0.02em]">Experiment Results</h1>
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{t.results.title}</h1>
           <p className="text-[12.5px]" style={{ color: "var(--fg-muted)" }}>
-            Verified empirical outputs from <code className="font-mono">research/results/processed/</code>.
+            {t.results.subtitlePrefix} <code className="font-mono">research/results/processed/</code>.
           </p>
         </div>
 
         {experiments.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <DropdownSelect
-              ariaLabel="Select recorded experiment"
+              ariaLabel={t.results.selectExperimentAria}
               value={selectedId}
               align="right"
               className="min-w-[240px]"
               options={experiments.map((exp) => ({
                 value: exp.experiment_id,
                 label: exp.experiment_id,
-                sublabel: `${exp.total_steady_runs} steady runs · ${exp.configs_count} configs`,
+                sublabel: t.results.steadyRunsSub(exp.total_steady_runs, exp.configs_count),
               }))}
               onChange={setSelectedId}
             />
@@ -108,7 +110,7 @@ export function ResultsPage() {
                     }}
                   >
                     <Download className="w-3 h-3" />
-                    {fmt === "rubric" ? "Rubric" : fmt.toUpperCase()}
+                    {fmt === "rubric" ? t.results.rubric : fmt.toUpperCase()}
                   </a>
                 ))}
               </div>
@@ -119,17 +121,18 @@ export function ResultsPage() {
 
       {loading ? (
         <p className="py-12 text-[13px]" style={{ color: "var(--fg-muted)" }}>
-          Loading recorded experiments...
+          {t.results.loading}
         </p>
       ) : !detail ? (
         <div
           className="py-14 text-center space-y-1.5 border-y"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <p className="text-[14px] font-medium">No experiment results found</p>
+          <p className="text-[14px] font-medium">{t.results.emptyTitle}</p>
           <p className="text-[12.5px]" style={{ color: "var(--fg-muted)" }}>
-            Run <code className="font-mono">python research/benchmark/run_benchmark.py</code> to
-            collect verified factorial measurements.
+            {t.results.emptyHintPrefix}{" "}
+            <code className="font-mono">python research/benchmark/run_benchmark.py</code>{" "}
+            {t.results.emptyHintSuffix}
           </p>
         </div>
       ) : (
@@ -141,15 +144,15 @@ export function ResultsPage() {
           >
             <div className="flex flex-wrap items-center gap-4">
               <span className="font-medium" style={{ color: "var(--fg-secondary)" }}>
-                Constraint Filter
+                {t.results.constraintFilter}
               </span>
               <label className="inline-flex items-center gap-1.5">
-                <span style={{ color: "var(--fg-muted)" }}>Max Total RAM (GB)</span>
+                <span style={{ color: "var(--fg-muted)" }}>{t.results.maxRamLabel}</span>
                 <input
                   type="number"
                   step={0.5}
                   min={1}
-                  placeholder="Any"
+                  placeholder={t.common.any}
                   value={maxRamGb}
                   onChange={(e) => setMaxRamGb(e.target.value)}
                   className="w-20 rounded-[5px] border px-2 py-0.5 font-mono text-[12px]"
@@ -157,13 +160,13 @@ export function ResultsPage() {
                 />
               </label>
               <label className="inline-flex items-center gap-1.5">
-                <span style={{ color: "var(--fg-muted)" }}>Min Token-F1</span>
+                <span style={{ color: "var(--fg-muted)" }}>{t.results.minF1Label}</span>
                 <input
                   type="number"
                   step={0.05}
                   min={0}
                   max={1}
-                  placeholder="Any"
+                  placeholder={t.common.any}
                   value={minF1}
                   onChange={(e) => setMinF1(e.target.value)}
                   className="w-20 rounded-[5px] border px-2 py-0.5 font-mono text-[12px]"
@@ -172,14 +175,18 @@ export function ResultsPage() {
               </label>
             </div>
             <span className="font-mono tabular-nums" style={{ color: "var(--fg-muted)" }}>
-              {detail.report.total_steady_runs} steady runs · {detail.report.failures_count} failures ·{" "}
-              {filteredIds.size}/{rows.length} match
+              {t.results.runsSummary(
+                detail.report.total_steady_runs,
+                detail.report.failures_count,
+                filteredIds.size,
+                rows.length
+              )}
             </span>
           </div>
 
           {/* Primary Scientific Matrix Table */}
           <section className="space-y-2">
-            <h2 className="text-[14px] font-medium">Factorial Configuration Matrix</h2>
+            <h2 className="text-[14px] font-medium">{t.results.matrixTitle}</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -188,15 +195,15 @@ export function ResultsPage() {
                     style={{ borderColor: "var(--border-subtle)", color: "var(--fg-muted)" }}
                   >
                     <th className="py-2 pr-3 font-medium">ID</th>
-                    <th className="py-2 px-2.5 font-medium">Quant</th>
+                    <th className="py-2 px-2.5 font-medium">{t.results.colQuant}</th>
                     <th className="py-2 px-2.5 font-medium">RAG</th>
                     <th className="py-2 px-2.5 font-medium text-right">Token-F1</th>
-                    <th className="py-2 px-2.5 font-medium text-right">Abstention</th>
+                    <th className="py-2 px-2.5 font-medium text-right">{t.results.colAbstention}</th>
                     <th className="py-2 px-2.5 font-medium text-right">Recall / MRR</th>
                     <th className="py-2 px-2.5 font-medium text-right">Gen tok/s</th>
                     <th className="py-2 px-2.5 font-medium text-right">E2E (s)</th>
-                    <th className="py-2 px-2.5 font-medium text-right">Model RAM</th>
-                    <th className="py-2 px-2.5 font-medium text-right">Backend RAM</th>
+                    <th className="py-2 px-2.5 font-medium text-right">{t.results.colModelRam}</th>
+                    <th className="py-2 px-2.5 font-medium text-right">{t.results.colBackendRam}</th>
                     <th className="py-2 pl-2.5 text-right font-medium">Pareto</th>
                   </tr>
                 </thead>
@@ -211,7 +218,7 @@ export function ResultsPage() {
                           className="py-2.5 px-2.5"
                           style={{ color: r.rag_enabled ? "var(--fg-primary)" : "var(--fg-muted)" }}
                         >
-                          {r.rag_enabled ? "On" : "Off"}
+                          {r.rag_enabled ? t.common.on : t.common.off}
                         </td>
                         <td className="py-2.5 px-2.5 text-right">
                           {r.token_f1_mean?.toFixed(4) ?? "—"}
@@ -248,7 +255,7 @@ export function ResultsPage() {
                           {r.is_pareto_optimal ? (
                             <span className="inline-flex items-center gap-1.5">
                               <StatusDot tone="ok" />
-                              Optimal
+                              {t.results.optimal}
                             </span>
                           ) : (
                             <span style={{ color: "var(--fg-muted)" }}>—</span>
@@ -265,7 +272,7 @@ export function ResultsPage() {
           {/* Scientific Comparison Charts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <section className="space-y-2">
-              <h2 className="text-[13.5px] font-medium">Answer Quality by Configuration</h2>
+              <h2 className="text-[13.5px] font-medium">{t.results.chartQualityTitle}</h2>
               <div
                 className="h-60 rounded-[9px] border p-3"
                 style={{
@@ -305,7 +312,7 @@ export function ResultsPage() {
                     />
                     <Bar
                       dataKey="abstention_accuracy"
-                      name="Abstention"
+                      name={t.results.colAbstention}
                       fill="var(--chart-highlight)"
                       radius={[3, 3, 0, 0]}
                       isAnimationActive={false}
@@ -317,7 +324,7 @@ export function ResultsPage() {
 
             <section className="space-y-2">
               <h2 className="text-[13.5px] font-medium">
-                Pareto Trade-Off: Total Peak RAM (GB) vs. Token-F1
+                {t.results.chartParetoTitle}
               </h2>
               <div
                 className="h-60 rounded-[9px] border p-3"
@@ -358,13 +365,13 @@ export function ResultsPage() {
                     />
                     <Legend wrapperStyle={{ fontSize: "11.5px" }} />
                     <Scatter
-                      name="Pareto Optimal"
+                      name={t.results.paretoOptimal}
                       data={scatterData.filter((d) => d.pareto)}
                       fill="var(--chart-highlight)"
                       isAnimationActive={false}
                     />
                     <Scatter
-                      name="Other / Filtered"
+                      name={t.results.paretoOther}
                       data={scatterData.filter((d) => !d.pareto)}
                       fill="var(--chart-secondary)"
                       isAnimationActive={false}
@@ -379,7 +386,7 @@ export function ResultsPage() {
           {detail.report.rag_paired_comparisons.length > 0 && (
             <section className="space-y-2">
               <h2 className="text-[14px] font-medium">
-                Paired RAG Effect & Overhead (Wilcoxon Signed-Rank)
+                {t.results.wilcoxonTitle}
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
@@ -388,12 +395,12 @@ export function ResultsPage() {
                       className="border-b text-[11.5px]"
                       style={{ borderColor: "var(--border-subtle)", color: "var(--fg-muted)" }}
                     >
-                      <th className="py-2 pr-3 font-medium">Quantization</th>
-                      <th className="py-2 px-3 font-medium text-right">Δ Token-F1 (RAG − Direct)</th>
+                      <th className="py-2 pr-3 font-medium">{t.results.colQuantFull}</th>
+                      <th className="py-2 px-3 font-medium text-right">{t.results.colDeltaF1}</th>
                       <th className="py-2 px-3 font-medium text-right">F1 p-value</th>
-                      <th className="py-2 px-3 font-medium text-right">Δ Latency (ms)</th>
+                      <th className="py-2 px-3 font-medium text-right">{t.results.colDeltaLat}</th>
                       <th className="py-2 px-3 font-medium text-right">Latency p-value</th>
-                      <th className="py-2 pl-3 font-medium text-right">RAG Backend RAM Overhead</th>
+                      <th className="py-2 pl-3 font-medium text-right">{t.results.colRagOverhead}</th>
                     </tr>
                   </thead>
                   <tbody

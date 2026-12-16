@@ -16,6 +16,7 @@ import {
   pickLocalDirectory,
   pickLocalGgufFile,
 } from "../services/desktop";
+import { useI18n } from "../i18n";
 import { Button, Modal, StatusDot, Toggle, type ToastItem } from "../components/ui";
 import type {
   InferenceConfig,
@@ -31,6 +32,7 @@ interface ModelsPageProps {
 }
 
 export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProps) {
+  const { t } = useI18n();
   const [config, setConfig] = useState<InferenceConfig>({
     ctx_size: 4096,
     max_tokens: 512,
@@ -70,7 +72,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
       await api.scanModels();
       await onRefresh();
       loadReadiness();
-      onNotify("ok", "Scanned models folder and verified GGUF headers.");
+      onNotify("ok", t.models.toastScanned);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Scan failed.");
     } finally {
@@ -143,7 +145,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
     try {
       await api.unloadModel();
       await onRefresh();
-      onNotify("ok", "Model unloaded and memory released.");
+      onNotify("ok", t.models.toastUnloaded);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to unload model.");
     } finally {
@@ -158,19 +160,19 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
     <div className="h-full overflow-y-auto px-8 py-6 max-w-[980px] mx-auto space-y-6">
       {/* Compact Header + Toolbar */}
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[22px] font-semibold tracking-[-0.02em]">Models</h1>
+        <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{t.models.title}</h1>
         <div className="flex items-center gap-2">
           <Button variant="primary" size="sm" onClick={() => void handleImportGguf()} disabled={scanning}>
             <Plus className="w-3.5 h-3.5" />
-            Import Model
+            {t.models.importModel}
           </Button>
           <Button variant="secondary" size="sm" onClick={() => void handleChooseModelsDir()} disabled={scanning}>
             <FolderOpen className="w-3.5 h-3.5" />
-            Models Folder
+            {t.models.modelsFolder}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => void handleScan()} disabled={scanning}>
             <RefreshCw className={`w-3.5 h-3.5 ${scanning ? "animate-spin" : ""}`} />
-            Scan
+            {t.models.scan}
           </Button>
         </div>
       </header>
@@ -184,15 +186,15 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span className="inline-flex items-center gap-1.5">
               <StatusDot tone={readiness.llama_server_found ? "ok" : "err"} />
-              llama.cpp {readiness.llama_server_found ? "ready" : "missing"}
+              llama.cpp {readiness.llama_server_found ? t.models.ready : t.models.missing}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <StatusDot tone={readiness.embedding_model_ready ? "ok" : "warn"} />
-              Embeddings {readiness.embedding_model_ready ? "ready" : "not configured"}
+              {t.models.embeddings} {readiness.embedding_model_ready ? t.models.ready : t.models.notConfigured}
             </span>
             <span className="font-mono tabular-nums" style={{ color: "var(--fg-muted)" }}>
-              RAM {readiness.available_ram_gb} / {readiness.total_ram_gb} GB free · Disk{" "}
-              {readiness.free_disk_gb} GB free
+              RAM {readiness.available_ram_gb} / {readiness.total_ram_gb} GB {t.models.free} · {t.models.disk}{" "}
+              {readiness.free_disk_gb} GB {t.models.free}
             </span>
           </div>
           <span
@@ -244,9 +246,9 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
             className="py-12 text-center space-y-2 border-b"
             style={{ borderColor: "var(--border-subtle)" }}
           >
-            <p className="text-[13.5px] font-medium">No local GGUF models detected</p>
+            <p className="text-[13.5px] font-medium">{t.models.noModelsTitle}</p>
             <p className="text-[12.5px]" style={{ color: "var(--fg-muted)" }}>
-              Import a local .gguf file or select an existing models directory to begin.
+              {t.models.noModelsHint}
             </p>
           </div>
         ) : (
@@ -257,11 +259,11 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                   className="border-b text-[11.5px] font-medium"
                   style={{ borderColor: "var(--border-subtle)", color: "var(--fg-muted)" }}
                 >
-                  <th className="py-2 pr-4 font-medium">Model</th>
-                  <th className="py-2 px-3 font-medium">Quantization</th>
-                  <th className="py-2 px-3 font-medium">Size</th>
-                  <th className="py-2 px-3 font-medium">Status</th>
-                  <th className="py-2 pl-3 text-right font-medium">Actions</th>
+                  <th className="py-2 pr-4 font-medium">{t.models.colModel}</th>
+                  <th className="py-2 px-3 font-medium">{t.models.colQuant}</th>
+                  <th className="py-2 px-3 font-medium">{t.models.colSize}</th>
+                  <th className="py-2 px-3 font-medium">{t.models.colStatus}</th>
+                  <th className="py-2 pl-3 text-right font-medium">{t.models.colActions}</th>
                 </tr>
               </thead>
               <tbody className="hairline-divide text-[13px]">
@@ -304,7 +306,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                         <span className="inline-flex items-center gap-1.5">
                           <StatusDot tone={isLoaded ? "ok" : "neutral"} />
                           <span style={{ color: isLoaded ? "var(--fg-primary)" : "var(--fg-muted)" }}>
-                            {isLoaded ? "Active" : "Available"}
+                            {isLoaded ? t.models.statusActive : t.models.statusAvailable}
                           </span>
                         </span>
                       </td>
@@ -313,8 +315,8 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                           <button
                             type="button"
                             onClick={() => setDetailModel(m)}
-                            title="Inspect model metadata"
-                            aria-label={`Inspect ${m.display_name}`}
+                            title={t.models.inspectTip}
+                            aria-label={`${t.models.inspectTip}: ${m.display_name}`}
                             className="p-1.5 rounded-[6px] cursor-pointer"
                             style={{ color: "var(--fg-muted)" }}
                           >
@@ -328,7 +330,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                               onClick={() => void handleUnload()}
                               disabled={busyId !== null}
                             >
-                              Unload
+                              {t.models.unload}
                             </Button>
                           ) : (
                             <Button
@@ -340,10 +342,10 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                               {isBusy ? (
                                 <>
                                   <Loader2 className="w-3 h-3 animate-spin" />
-                                  Loading
+                                  {t.models.loadingBtn}
                                 </>
                               ) : (
-                                "Load"
+                                t.models.load
                               )}
                             </Button>
                           )}
@@ -375,10 +377,10 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
               ) : (
                 <ChevronRight className="w-4 h-4" />
               )}
-              Runtime & Inference Settings
+              {t.models.runtimeTitle}
             </div>
             <p className="text-[12px] pl-5 mt-0.5" style={{ color: "var(--fg-muted)" }}>
-              Applied when loading a model. Runtime settings do not change GGUF quantization.
+              {t.models.runtimeHint}
             </p>
           </div>
           <span className="text-[11.5px] font-mono tabular-nums" style={{ color: "var(--fg-muted)" }}>
@@ -390,7 +392,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
           <div className="pt-4 pl-5 space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3.5 text-[12.5px]">
               <label className="space-y-1">
-                <span style={{ color: "var(--fg-secondary)" }}>Context window</span>
+                <span style={{ color: "var(--fg-secondary)" }}>{t.models.ctxWindow}</span>
                 <input
                   type="number"
                   value={config.ctx_size}
@@ -400,7 +402,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                 />
               </label>
               <label className="space-y-1">
-                <span style={{ color: "var(--fg-secondary)" }}>Max output tokens</span>
+                <span style={{ color: "var(--fg-secondary)" }}>{t.models.maxOutputTokens}</span>
                 <input
                   type="number"
                   value={config.max_tokens}
@@ -410,7 +412,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                 />
               </label>
               <label className="space-y-1">
-                <span style={{ color: "var(--fg-secondary)" }}>CPU threads</span>
+                <span style={{ color: "var(--fg-secondary)" }}>{t.models.cpuThreads}</span>
                 <input
                   type="number"
                   min={1}
@@ -422,7 +424,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                 />
               </label>
               <label className="space-y-1">
-                <span style={{ color: "var(--fg-secondary)" }}>GPU layers (0 = CPU only)</span>
+                <span style={{ color: "var(--fg-secondary)" }}>{t.models.gpuLayers}</span>
                 <input
                   type="number"
                   min={0}
@@ -434,7 +436,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                 />
               </label>
               <label className="space-y-1">
-                <span style={{ color: "var(--fg-secondary)" }}>Temperature</span>
+                <span style={{ color: "var(--fg-secondary)" }}>{t.models.temperature}</span>
                 <input
                   type="number"
                   step={0.1}
@@ -447,7 +449,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                 />
               </label>
               <label className="space-y-1">
-                <span style={{ color: "var(--fg-secondary)" }}>Random seed</span>
+                <span style={{ color: "var(--fg-secondary)" }}>{t.models.randomSeed}</span>
                 <input
                   type="number"
                   value={config.seed}
@@ -466,19 +468,19 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                 <Toggle
                   checked={config.disable_thinking}
                   onChange={(v) => setConfig({ ...config, disable_thinking: v })}
-                  label="Disable thinking mode"
+                  label={t.models.disableThinking}
                 />
                 <span style={{ color: "var(--fg-secondary)" }}>
-                  Disable Qwen3 thinking tokens
+                  {t.models.disableThinking}
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <Toggle
                   checked={config.use_mmap}
                   onChange={(v) => setConfig({ ...config, use_mmap: v })}
-                  label="Use memory mapping"
+                  label={t.models.useMmap}
                 />
-                <span style={{ color: "var(--fg-secondary)" }}>Memory-mapped weights (mmap)</span>
+                <span style={{ color: "var(--fg-secondary)" }}>{t.models.useMmap}</span>
               </div>
               {activeId && (
                 <Button
@@ -488,7 +490,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                   disabled={busyId !== null}
                   className="ml-auto"
                 >
-                  Apply & Reload Active Model
+                  {t.models.applyReload}
                 </Button>
               )}
             </div>
@@ -499,7 +501,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
       {/* Model Metadata Inspector Dialog */}
       <Modal
         open={detailModel !== null}
-        title={detailModel?.display_name ?? "Model Details"}
+        title={detailModel?.display_name ?? t.models.detailsTitle}
         subtitle={detailModel?.base_checkpoint}
         onClose={() => {
           setDetailModel(null);
@@ -509,10 +511,10 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
         {detailModel && (
           <dl className="hairline-divide text-[12.5px]">
             {[
-              ["Quantization Format", detailModel.quantization],
-              ["File Size", `${(detailModel.file_size_bytes / 1024 ** 3).toFixed(3)} GB`],
-              ["Context Length", `${detailModel.context_length.toLocaleString()} tokens`],
-              ["License", detailModel.license],
+              [t.models.metaQuant, detailModel.quantization],
+              [t.models.metaSize, `${(detailModel.file_size_bytes / 1024 ** 3).toFixed(3)} GB`],
+              [t.models.metaCtx, `${detailModel.context_length.toLocaleString()} tokens`],
+              [t.models.metaLicense, detailModel.license],
             ].map(([label, val]) => (
               <div key={label} className="py-2.5 flex justify-between gap-4">
                 <dt style={{ color: "var(--fg-muted)" }}>{label}</dt>
@@ -520,7 +522,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
               </div>
             ))}
             <div className="py-2.5 space-y-1">
-              <dt style={{ color: "var(--fg-muted)" }}>File Location</dt>
+              <dt style={{ color: "var(--fg-muted)" }}>{t.models.metaLocation}</dt>
               <dd
                 className="font-mono text-[11.5px] break-all rounded-[6px] p-2"
                 style={{ backgroundColor: "var(--bg-elevated)", color: "var(--fg-secondary)" }}
@@ -530,7 +532,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
             </div>
             <div className="py-2.5 space-y-1">
               <div className="flex items-center justify-between">
-                <dt style={{ color: "var(--fg-muted)" }}>SHA-256 Checksum</dt>
+                <dt style={{ color: "var(--fg-muted)" }}>{t.models.metaSha}</dt>
                 <button
                   type="button"
                   onClick={() => {
@@ -542,7 +544,7 @@ export function ModelsPage({ modelsStatus, onRefresh, onNotify }: ModelsPageProp
                   style={{ color: "var(--fg-secondary)" }}
                 >
                   {copiedSha ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                  {copiedSha ? "Copied" : "Copy"}
+                  {copiedSha ? t.common.copied : t.common.copy}
                 </button>
               </div>
               <dd

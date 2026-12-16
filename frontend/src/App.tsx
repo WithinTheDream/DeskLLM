@@ -16,6 +16,7 @@ import {
 import { api } from "./services/api";
 import { initializeDesktopRuntime } from "./services/desktop";
 import { useAppearance } from "./hooks/useAppearance";
+import { useI18n } from "./i18n";
 import { Button, StatusDot, ToastStack, type ToastItem } from "./components/ui";
 import type { HealthStatus, ModelsStatus } from "./types/api";
 import { ChatPage } from "./pages/ChatPage";
@@ -59,11 +60,12 @@ function DeskLLMMark() {
 
 export function App() {
   const appearance = useAppearance();
+  const { lang, setLang, t } = useI18n();
   const [nav, setNav] = useState<NavKey>("chat");
   const [health, setHealth] = useState<HealthStatus | null>(null);
   const [modelsStatus, setModelsStatus] = useState<ModelsStatus | null>(null);
   const [bootState, setBootState] = useState<"loading" | "ready" | "error">("loading");
-  const [bootStatus, setBootStatus] = useState("Starting local engine...");
+  const [bootStatus, setBootStatus] = useState(t.nav.startingEngine);
   const [bootError, setBootError] = useState<string | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [isNarrowViewport, setIsNarrowViewport] = useState<boolean>(() =>
@@ -151,7 +153,7 @@ export function App() {
               </p>
               <Button variant="primary" onClick={() => void bootBackend()}>
                 <RefreshCw className="w-3.5 h-3.5" />
-                Retry Connection
+                {t.nav.retryConnection}
               </Button>
             </div>
           )}
@@ -161,15 +163,15 @@ export function App() {
   }
 
   const primaryNav: { key: NavKey; label: string; icon: typeof MessageSquare }[] = [
-    { key: "chat", label: "Chat", icon: MessageSquare },
-    { key: "documents", label: "Knowledge Base", icon: BookOpen },
-    { key: "models", label: "Models", icon: Cpu },
+    { key: "chat", label: t.nav.chat, icon: MessageSquare },
+    { key: "documents", label: t.nav.documents, icon: BookOpen },
+    { key: "models", label: t.nav.models, icon: Cpu },
   ];
 
   const secondaryNav: { key: NavKey; label: string; icon: typeof MessageSquare }[] = [
-    { key: "monitor", label: "Performance", icon: Activity },
-    { key: "results", label: "Experiment Results", icon: FlaskConical },
-    { key: "settings", label: "Settings", icon: Settings },
+    { key: "monitor", label: t.nav.monitor, icon: Activity },
+    { key: "results", label: t.nav.results, icon: FlaskConical },
+    { key: "settings", label: t.nav.settings, icon: Settings },
   ];
 
   const collapsed = isNarrowViewport ? !narrowExpanded : appearance.sidebarCollapsed;
@@ -186,10 +188,10 @@ export function App() {
     ? "ok"
     : "neutral";
   const engineLabel = !health
-    ? "Backend unavailable"
+    ? t.nav.backendUnavailable
     : health.model_loaded
-    ? `${health.active_quantization ?? "Model"} loaded`
-    : "Model idle";
+    ? `${health.active_quantization ?? "Model"} ${t.nav.loadedSuffix}`
+    : t.nav.modelIdle;
 
   const renderNavItem = (item: { key: NavKey; label: string; icon: typeof MessageSquare }) => {
     const Icon = item.icon;
@@ -248,8 +250,8 @@ export function App() {
             onClick={toggleSidebar}
             className="p-1.5 rounded-[6px] transition-colors duration-100 cursor-pointer"
             style={{ color: "var(--fg-muted)" }}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
+            aria-label={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
           >
             {collapsed ? (
               <PanelLeftOpen className="w-4 h-4" strokeWidth={1.75} />
@@ -289,26 +291,38 @@ export function App() {
             )}
           </div>
           {!collapsed && (
-            <button
-              type="button"
-              onClick={() =>
-                appearance.setTheme(appearance.resolvedDark ? "light" : "dark")
-              }
-              className="p-1.5 rounded-[6px] transition-colors duration-100 cursor-pointer shrink-0"
-              style={{ color: "var(--fg-muted)" }}
-              title={
-                appearance.resolvedDark
-                  ? "Switch to Light Theme"
-                  : "Switch to Dark Theme"
-              }
-              aria-label="Toggle theme"
-            >
-              {appearance.resolvedDark ? (
-                <Sun className="w-3.5 h-3.5" strokeWidth={1.75} />
-              ) : (
-                <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />
-              )}
-            </button>
+            <div className="flex items-center gap-0.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setLang(lang === "en" ? "id" : "en")}
+                className="px-1.5 py-1 rounded-[6px] text-[10.5px] font-mono font-medium transition-colors duration-100 cursor-pointer"
+                style={{ color: "var(--fg-muted)" }}
+                title={t.nav.switchLanguage}
+                aria-label={t.nav.switchLanguage}
+              >
+                {lang.toUpperCase()}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  appearance.setTheme(appearance.resolvedDark ? "light" : "dark")
+                }
+                className="p-1.5 rounded-[6px] transition-colors duration-100 cursor-pointer shrink-0"
+                style={{ color: "var(--fg-muted)" }}
+                title={
+                  appearance.resolvedDark
+                    ? t.nav.switchToLight
+                    : t.nav.switchToDark
+                }
+                aria-label="Toggle theme"
+              >
+                {appearance.resolvedDark ? (
+                  <Sun className="w-3.5 h-3.5" strokeWidth={1.75} />
+                ) : (
+                  <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />
+                )}
+              </button>
+            </div>
           )}
         </div>
       </nav>
@@ -353,7 +367,7 @@ export function App() {
           aria-live="polite"
           className="glass-popover fixed bottom-4 left-1/2 -translate-x-1/2 z-50 rounded-[8px] px-3 py-1.5 text-[12px] font-mono tabular-nums pointer-events-none"
         >
-          Zoom {appearance.zoomToast}%
+          {t.nav.zoomLabel} {appearance.zoomToast}%
         </div>
       )}
     </div>
