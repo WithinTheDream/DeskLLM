@@ -1,0 +1,61 @@
+# LocalMind AI — Git Ignore Rules
+# Never commit large model weights, local datasets with confidential docs, generated vector indexes, or runtime databases.
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend / Tauri Desktop Builds
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+frontend/src-tauri/target/
+frontend/src-tauri/resources/
+frontend/src-tauri/gen/schemas/
+backend/build_sidecar/
+*.log
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+
+# Models & Binaries (keep folder, ignore weights, downloaded executables & local machine registry)
+models/*.gguf
+models/*.bin
+models/*.safetensors
+models/embeddings/
+models/registry.json
+tools/llama.cpp/*
+!tools/llama.cpp/.gitkeep
+
+# Runtime Data & Generated Indexes
+data/database/*.db
+data/database/*.db-journal
+data/database/*.db-wal
+data/database/*.db-shm
+data/database/*.sqlite*
+data/indexes/*
+!data/indexes/.gitkeep
+data/documents/*
+!data/documents/.gitkeep
+data/logs/
+data/phase2_poc/
+research/results/raw/*/rag_index/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

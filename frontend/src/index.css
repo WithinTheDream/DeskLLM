@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ============================================================================
+   DeskLLM — Native Frosted Glass & Ambient Atmosphere Design System
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+  --gradient-intensity: 0.45;
+  --glass-blur-px: 20px;
+
+  --bg-app: #f2f3f5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e8e9ed;
+  --bg-input: rgba(0, 0, 0, 0.038);
+  --glass-surface: rgba(255, 255, 255, 0.66);
+  --glass-popover: rgba(255, 255, 255, 0.88);
+  --glass-opaque: #f6f7f9;
+
+  --fg-primary: #18181b;
+  --fg-secondary: #52525b;
+  --fg-muted: #71717a;
+
+  --border-subtle: rgba(0, 0, 0, 0.085);
+  --border-strong: rgba(0, 0, 0, 0.15);
+  --surface-hover: rgba(0, 0, 0, 0.045);
+  --surface-selected: rgba(0, 0, 0, 0.075);
+  --focus-ring: rgba(24, 24, 27, 0.28);
+
+  --btn-primary-bg: #18181b;
+  --btn-primary-fg: #fafafa;
+  --btn-primary-hover: #27272a;
+
+  --status-ok: #15803d;
+  --status-ok-bg: rgba(21, 128, 61, 0.09);
+  --status-warn: #b45309;
+  --status-warn-bg: rgba(180, 83, 9, 0.09);
+  --status-err: #b91c1c;
+  --status-err-bg: rgba(185, 28, 28, 0.08);
+
+  --chart-grid: rgba(0, 0, 0, 0.07);
+  --chart-axis: #71717a;
+  --chart-primary: #18181b;
+  --chart-secondary: #71717a;
+  --chart-highlight: #15803d;
+
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --shadow-popover: 0 10px 28px -6px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-composer: 0 4px 18px -6px rgba(0, 0, 0, 0.10);
+  --blur-glass: blur(var(--glass-blur-px)) saturate(125%);
+
+  /* Soft atmospheric light-mode gradient layers (subtle gray-blue & silver) */
+  --ambient-bg-image:
+    radial-gradient(ellipse 68% 58% at 0% 0%, rgba(187, 199, 218, calc(0.62 * var(--gradient-intensity))), transparent 62%),
+    radial-gradient(ellipse 62% 54% at 100% 100%, rgba(196, 206, 223, calc(0.55 * var(--gradient-intensity))), transparent 58%),
+    radial-gradient(ellipse 52% 45% at 78% 12%, rgba(215, 220, 229, calc(0.48 * var(--gradient-intensity))), transparent 60%);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg-app: #18181b;
+  --bg-surface: #242429;
+  --bg-elevated: #303036;
+  --bg-input: rgba(255, 255, 255, 0.05);
+  --glass-surface: rgba(34, 35, 42, 0.66);
+  --glass-popover: rgba(36, 37, 44, 0.90);
+  --glass-opaque: #202025;
+
+  --fg-primary: #f4f4f5;
+  --fg-secondary: #a1a1aa;
+  --fg-muted: #71717a;
+
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --surface-selected: rgba(255, 255, 255, 0.10);
+  --focus-ring: rgba(244, 244, 245, 0.30);
+
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-fg: #18181b;
+  --btn-primary-hover: #e4e4e7;
+
+  --status-ok: #4ade80;
+  --status-ok-bg: rgba(74, 222, 128, 0.11);
+  --status-warn: #fbbf24;
+  --status-warn-bg: rgba(251, 191, 36, 0.11);
+  --status-err: #f87171;
+  --status-err-bg: rgba(248, 113, 113, 0.11);
+
+  --chart-grid: rgba(255, 255, 255, 0.07);
+  --chart-axis: #8e8e98;
+  --chart-primary: #e4e4e7;
+  --chart-secondary: #71717a;
+  --chart-highlight: #4ade80;
+
+  --shadow-popover: 0 14px 36px -8px rgba(0, 0, 0, 0.56), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-composer: 0 8px 24px -8px rgba(0, 0, 0, 0.44);
+
+  /* Soft atmospheric dark-mode charcoal & desaturated slate-blue radials */
+  --ambient-bg-image:
+    radial-gradient(ellipse 68% 58% at 0% 0%, rgba(89, 103, 131, calc(0.54 * var(--gradient-intensity))), transparent 60%),
+    radial-gradient(ellipse 64% 56% at 100% 100%, rgba(65, 75, 99, calc(0.50 * var(--gradient-intensity))), transparent 56%),
+    radial-gradient(ellipse 50% 42% at 62% 28%, rgba(32, 35, 43, calc(0.70 * var(--gradient-intensity))), transparent 65%);
+}
+
+/* Solid background mode turns off ambient gradient cleanly */
+[data-bg-style="solid"] {
+  --ambient-bg-image: none;
+}
+
+/* Glass disabled or Reduced Transparency: solid opaque surfaces, zero backdrop blur */
+.glass-disabled,
+.reduced-transparency {
+  --glass-surface: var(--glass-opaque);
+  --glass-popover: var(--bg-surface);
+  --blur-glass: none;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+html {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-app);
+  background-image: var(--ambient-bg-image);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+}
+
+/* Ensure native form controls & selects always match active theme */
+select,
+option,
+input,
+textarea {
+  color: var(--fg-primary);
+}
+select option {
+  background-color: var(--bg-surface);
+  color: var(--fg-primary);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--fg-muted);
+  opacity: 1;
+}
+input[type="range"] {
+  accent-color: var(--btn-primary-bg);
+}
+
+/* Selective Frosted Glass Surface */
+.glass-surface {
+  background-color: var(--glass-surface);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+}
+
+.glass-popover {
+  background-color: var(--glass-popover);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-popover);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-divide > :not(:first-child) {
+  border-top: 1px solid var(--border-subtle);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
+
+/* Clean Markdown prose typography */
+.desk-markdown {
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--fg-primary);
+  overflow-wrap: anywhere;
+}
+.desk-markdown h1,
+.desk-markdown h2,
+.desk-markdown h3 {
+  font-weight: 600;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.01em;
+}
+.desk-markdown h1 { font-size: 1.15rem; }
+.desk-markdown h2 { font-size: 1.05rem; }
+.desk-markdown h3 { font-size: 0.96rem; }
+.desk-markdown p { margin-bottom: 0.7rem; }
+.desk-markdown p:last-child { margin-bottom: 0; }
+.desk-markdown ul,
+.desk-markdown ol { margin: 0.45rem 0 0.75rem 1.35rem; }
+.desk-markdown ul { list-style-type: disc; }
+.desk-markdown ol { list-style-type: decimal; }
+.desk-markdown li { margin-bottom: 0.28rem; }
+.desk-markdown strong { font-weight: 600; }
+.desk-markdown code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+.desk-markdown pre {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.desk-markdown pre code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.desk-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 13px;
+  display: block;
+  overflow-x: auto;
+}
+.desk-markdown th,
+.desk-markdown td {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+.desk-markdown th {
+  font-weight: 500;
+  color: var(--fg-secondary);
+}
+.desk-markdown blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.85rem;
+  color: var(--fg-secondary);
+  margin: 0.65rem 0;
+}

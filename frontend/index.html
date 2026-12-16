@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeskLLM</title>
+    <!-- Restore theme, ambient gradient, glass, and motion preferences before first paint -->
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var mode = localStorage.getItem("deskllm-theme") || "dark";
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = mode === "dark" || (mode === "system" && prefersDark);
+          root.classList.toggle("dark", isDark);
+          root.setAttribute("data-theme", isDark ? "dark" : "light");
+
+          var bgStyle = localStorage.getItem("deskllm-bg-style") || "ambient";
+          root.setAttribute("data-bg-style", bgStyle);
+
+          var gradInt = Number(localStorage.getItem("deskllm-gradient-intensity") || "45");
+          if (isNaN(gradInt)) gradInt = 45;
+          root.style.setProperty("--gradient-intensity", String(Math.max(0, Math.min(100, gradInt)) / 100));
+
+          var blurPx = Number(localStorage.getItem("deskllm-blur-px") || "20");
+          if (isNaN(blurPx)) blurPx = 20;
+          root.style.setProperty("--glass-blur-px", Math.max(0, Math.min(32, blurPx)) + "px");
+
+          var glassEnabled = localStorage.getItem("deskllm-glass-enabled") !== "false";
+          if (!glassEnabled) root.classList.add("glass-disabled");
+
+          if (localStorage.getItem("deskllm-reduced-transparency") === "true") {
+            root.classList.add("reduced-transparency");
+          }
+          var sysReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (localStorage.getItem("deskllm-reduced-motion") === "true" || sysReducedMotion) {
+            root.classList.add("reduced-motion");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

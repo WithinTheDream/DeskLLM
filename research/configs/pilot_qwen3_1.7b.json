@@ -1,0 +1,81 @@
+{
+  "experiment_name": "pilot_qwen3_1.7b_factorial",
+  "base_checkpoint": "Qwen/Qwen3-1.7B",
+  "corpus_dir": "data/sample_docs",
+  "dataset_path": "data/datasets/pilot_id_academic.json",
+  "split": "held_out",
+  "limit": null,
+  "repetitions": 1,
+  "warmup_runs": 1,
+  "shuffle_configs": true,
+  "order_seed": 42,
+  "inference_config": {
+    "ctx_size": 4096,
+    "max_tokens": 256,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "threads": 6,
+    "gpu_layers": 0,
+    "disable_thinking": true,
+    "use_mmap": true
+  },
+  "rag_config": {
+    "enabled": true,
+    "top_k": 3,
+    "min_score": 0.0,
+    "chunk_size": 500,
+    "chunk_overlap": 80,
+    "embedding_model": "intfloat/multilingual-e5-small"
+  },
+  "cells": [
+    {
+      "config_id": "E01",
+      "quantization": "BF16",
+      "model_path": "models/Qwen3-1.7B-BF16.gguf",
+      "rag_enabled": false
+    },
+    {
+      "config_id": "E02",
+      "quantization": "BF16",
+      "model_path": "models/Qwen3-1.7B-BF16.gguf",
+      "rag_enabled": true
+    },
+    {
+      "config_id": "E03",
+      "quantization": "Q8_0",
+      "model_path": "models/Qwen3-1.7B-Q8_0.gguf",
+      "rag_enabled": false
+    },
+    {
+      "config_id": "E04",
+      "quantization": "Q8_0",
+      "model_path": "models/Qwen3-1.7B-Q8_0.gguf",
+      "rag_enabled": true
+    },
+    {
+      "config_id": "E05",
+      "quantization": "Q5_K_M",
+      "model_path": "models/Qwen3-1.7B-Q5_K_M.gguf",
+      "rag_enabled": false
+    },
+    {
+      "config_id": "E06",
+      "quantization": "Q5_K_M",
+      "model_path": "models/Qwen3-1.7B-Q5_K_M.gguf",
+      "rag_enabled": true
+    },
+    {
+      "config_id": "E07",
+      "quantization": "Q4_K_M",
+      "model_path": "models/Qwen3-1.7B-Q4_K_M.gguf",
+      "rag_enabled": false
+    },
+    {
+      "config_id": "E08",
+      "quantization": "Q4_K_M",
+      "model_path": "models/Qwen3-1.7B-Q4_K_M.gguf",
+      "rag_enabled": true
+    }
+  ]
+}

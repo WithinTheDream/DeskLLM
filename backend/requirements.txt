@@ -1,0 +1,22 @@
+# LocalMind AI — Backend Python Dependencies (Pinned for Reproducibility)
+# Install CPU-only PyTorch first:
+#   pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+
+# Phase 1 Core
+pydantic==2.14.4
+httpx==0.29.0
+psutil==7.2.2
+pytest==8.4.2
+
+# Phase 2 Local RAG & Document Processing
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+pymupdf==2.2
+python-docx==1.2.0
+numpy==2.4.6
+scipy==1.17.1
+
+# Phase 4 FastAPI Web Backend
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+python-multipart==0.0.34

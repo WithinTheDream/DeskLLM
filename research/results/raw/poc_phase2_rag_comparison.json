@@ -1,0 +1,710 @@
+{
+  "run_type": "phase2_rag_poc",
+  "timestamp_utc": "2026-12-16T08:23:34.071826+00:00",
+  "hardware": {
+    "captured_at_utc": "2026-12-16T08:23:34.234664+00:00",
+    "app_version": "0.1.0",
+    "git_commit": null,
+    "os_name": "Windows",
+    "os_release": "10",
+    "os_version": "10.0.26300",
+    "architecture": "AMD64",
+    "python_version": "3.11.9",
+    "cpu_model": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "cpu_physical_cores": 6,
+    "cpu_logical_threads": 12,
+    "ram_total_gb": 15.92,
+    "ram_available_gb": 3.85,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce GTX 1660 SUPER",
+        "vram_total_mb": 6144.0,
+        "vram_used_mb": 2298.0,
+        "driver_version": "610.88",
+        "utilization_percent": 43.0
+      }
+    ],
+    "workspace_disk": {
+      "mount_point": "C:\\",
+      "total_gb": 952.81,
+      "free_gb": 80.11
+    },
+    "installed_packages": {
+      "pydantic": "2.14.4",
+      "httpx": "0.29.0",
+      "psutil": "7.2.2",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "sentence-transformers": "6.3.0",
+      "faiss-cpu": "1.16.1",
+      "pymupdf": "2.2",
+      "python-docx": "1.2.0",
+      "pytest": "8.4.2"
+    }
+  },
+  "embedding_load_ms": 11753.8,
+  "ingested_documents": [
+    {
+      "document": {
+        "document_id": "doc_56ebca56e8",
+        "title": "panduan sidang pendadaran contoh",
+        "filename": "panduan_sidang_pendadaran_contoh.txt",
+        "file_path": "C:\\Users\\istimewa\\Downloads\\THESIS\\data\\phase2_poc\\documents\\doc_56ebca56e8_panduan_sidang_pendadaran_contoh.txt",
+        "file_type": "txt",
+        "sha256": "b2c08b996ec0999b79682ba7d8fd7e7a98ca765f69c8d74da4d44b4d315454b3",
+        "file_size_bytes": 681,
+        "page_count": 1,
+        "char_count": 539,
+        "chunk_count": 2,
+        "source": "Phase 2 Synthetic Fixture",
+        "version": "",
+        "publication_date": "",
+        "created_at_utc": "2026-12-16T08:22:39.078917+00:00"
+      },
+      "duplicate": false,
+      "parse_ms": 7.29,
+      "chunk_ms": 0.04,
+      "embed_ms": 104.24,
+      "index_ms": 1.55,
+      "total_ms": 125.11
+    },
+    {
+      "document": {
+        "document_id": "doc_e09a26dd86",
+        "title": "peraturan akademik informatika contoh",
+        "filename": "peraturan_akademik_informatika_contoh.pdf",
+        "file_path": "C:\\Users\\istimewa\\Downloads\\THESIS\\data\\phase2_poc\\documents\\doc_e09a26dd86_peraturan_akademik_informatika_contoh.pdf",
+        "file_type": "pdf",
+        "sha256": "e4c28ee4680a7bb2fb233b3d35af9c119a4623cbf06aaee4f4ade65fd8605bb9",
+        "file_size_bytes": 2402,
+        "page_count": 2,
+        "char_count": 1434,
+        "chunk_count": 4,
+        "source": "Phase 2 Synthetic Fixture",
+        "version": "",
+        "publication_date": "",
+        "created_at_utc": "2026-12-16T08:22:39.286531+00:00"
+      },
+      "duplicate": false,
+      "parse_ms": 107.02,
+      "chunk_ms": 0.11,
+      "embed_ms": 86.45,
+      "index_ms": 1.3,
+      "total_ms": 207.13
+    },
+    {
+      "document": {
+        "document_id": "doc_6f240c7ac4",
+        "title": "prosedur cuti akademik contoh",
+        "filename": "prosedur_cuti_akademik_contoh.docx",
+        "file_path": "C:\\Users\\istimewa\\Downloads\\THESIS\\data\\phase2_poc\\documents\\doc_6f240c7ac4_prosedur_cuti_akademik_contoh.docx",
+        "file_type": "docx",
+        "sha256": "1b2a093955435801ce617d0abe9a9163e0dba2e8140b8fbdd60317be49b49bec",
+        "file_size_bytes": 37174,
+        "page_count": 1,
+        "char_count": 609,
+        "chunk_count": 2,
+        "source": "Phase 2 Synthetic Fixture",
+        "version": "",
+        "publication_date": "",
+        "created_at_utc": "2026-12-16T08:22:39.505859+00:00"
+      },
+      "duplicate": false,
+      "parse_ms": 158.11,
+      "chunk_ms": 0.04,
+      "embed_ms": 44.56,
+      "index_ms": 1.55,
+      "total_ms": 219.08
+    }
+  ],
+  "comparisons": [
+    {
+      "tag": "factual_pdf",
+      "question": "Berapa minimal SKS lulus dan nilai minimal mata kuliah Metodologi Penelitian untuk mendaftar Skripsi?",
+      "rag_disabled": {
+        "question": "Berapa minimal SKS lulus dan nilai minimal mata kuliah Metodologi Penelitian untuk mendaftar Skripsi?",
+        "answer": "Minimal SKS lulus untuk mendaftar Skripsi biasanya adalah **15 SKS**, dan nilai minimal mata kuliah Metodologi Penelitian adalah **70%** dari SKS yang diperlukan. Namun, ini bisa bervariasi tergantung pada program studi dan institusi yang diikuti. Jika Anda ingin informasi lebih akurat, silakan beri tahu program studi dan institusi yang Anda ikuti.",
+        "rag_enabled": false,
+        "citations": [],
+        "retrieval": null,
+        "generation": {
+          "text": "Minimal SKS lulus untuk mendaftar Skripsi biasanya adalah **15 SKS**, dan nilai minimal mata kuliah Metodologi Penelitian adalah **70%** dari SKS yang diperlukan. Namun, ini bisa bervariasi tergantung pada program studi dan institusi yang diikuti. Jika Anda ingin informasi lebih akurat, silakan beri tahu program studi dan institusi yang Anda ikuti.",
+          "finish_reason": "stop",
+          "model_id": "qwen3-1.7b-q4_k_m",
+          "quantization": "Q4_K_M",
+          "engine_name": "llama.cpp-server",
+          "engine_version": "version: 1.1.1-dev (build 13361, commit 96ffc6887)",
+          "config": {
+            "ctx_size": 4096,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed": 42,
+            "threads": 6,
+            "gpu_layers": 0,
+            "disable_thinking": true,
+            "use_mmap": true
+          },
+          "timings": {
+            "model_load_ms": 2350.36,
+            "ttft_ms": 645.19,
+            "prompt_ms": 330.39,
+            "prompt_tokens": 35,
+            "prompt_tps": 105.93,
+            "generation_ms": 6102.47,
+            "completion_tokens": 100,
+            "generation_tps": 16.22,
+            "total_ms": 6749.7
+          },
+          "resources": {
+            "sample_count": 47,
+            "duration_ms": 6815.45,
+            "system_cpu_mean_percent": 77.03,
+            "system_cpu_peak_percent": 91.9,
+            "system_ram_mean_mb": 14727.44,
+            "system_ram_peak_mb": 15037.65,
+            "backend_rss_mean_mb": 1243.62,
+            "backend_rss_peak_mb": 1243.65,
+            "inference_pid": 7976,
+            "inference_rss_mean_mb": 2242.76,
+            "inference_rss_peak_mb": 2242.9,
+            "inference_cpu_mean_percent": 571.65,
+            "inference_cpu_peak_percent": 976.6,
+            "gpu_utilization_mean_percent": null,
+            "gpu_vram_peak_mb": null,
+            "measurement_notes": "Process RSS measured via psutil (WorkingSet on Windows, RSS on Linux). System RAM includes OS page cache; memory-mapped GGUF weights may appear in RSS."
+          }
+        },
+        "end_to_end_ms": 6816.41
+      },
+      "rag_enabled": {
+        "question": "Berapa minimal SKS lulus dan nilai minimal mata kuliah Metodologi Penelitian untuk mendaftar Skripsi?",
+        "answer": "Berdasarkan informasi dalam dokumen referensi:\n\n- **Minimal SKS lulus** untuk mendaftar Skripsi adalah **110 SKS**.\n- **Nilai minimal mata kuliah Metodologi Penelitian** adalah **B**.\n\nInformasi tersebut ditemukan dalam [Sumber 1] dan [Sumber 3].",
+        "rag_enabled": true,
+        "citations": [
+          {
+            "citation_index": 1,
+            "document_id": "doc_e09a26dd86",
+            "document_title": "peraturan akademik informatika contoh",
+            "chunk_id": "doc_e09a26dd86_c0002",
+            "page_number": 2,
+            "section_title": null,
+            "score": 0.9141,
+            "excerpt": "BAB II: PENGAJUAN DAN SYARAT TUGAS AKHIR (SKRIPSI) Pasal 4: Mahasiswa dapat mendaftar mata kuliah Skripsi apabila telah menempuh minimal 110 SKS lulus, memiliki IPK sementara sekurang-kurangnya 2,75, dan telah lulus mata kuliah Metodolog..."
+          },
+          {
+            "citation_index": 2,
+            "document_id": "doc_e09a26dd86",
+            "document_title": "peraturan akademik informatika contoh",
+            "chunk_id": "doc_e09a26dd86_c0001",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.883,
+            "excerpt": "mata kuliah wajib, 20 SKS mata kuliah pilihan, dan 6 SKS Tugas Akhir (Skripsi).  Pasal 2: Masa studi normal Program Sarjana adalah 8 semester (4 tahun), dan batas maksimal masa studi adalah 14 semester (7 tahun) termasuk cuti akademik re..."
+          },
+          {
+            "citation_index": 3,
+            "document_id": "doc_e09a26dd86",
+            "document_title": "peraturan akademik informatika contoh",
+            "chunk_id": "doc_e09a26dd86_c0000",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.8737,
+            "excerpt": "PERATURAN AKADEMIK PROGRAM SARJANA INFORMATIKA (DOKUMEN CONTOH FASE 2) Universitas Contoh Nusantara ?  Tahun Akademik 2026/2027 BAB I: BEBAN STUDI DAN MASA STUDI Pasal 1: Beban studi minimal untuk menyelesaikan Program Sarjana (S1) Infor..."
+          }
+        ],
+        "retrieval": {
+          "query": "Berapa minimal SKS lulus dan nilai minimal mata kuliah Metodologi Penelitian untuk mendaftar Skripsi?",
+          "chunks": [
+            {
+              "chunk": {
+                "chunk_id": "doc_e09a26dd86_c0002",
+                "document_id": "doc_e09a26dd86",
+                "document_title": "peraturan akademik informatika contoh",
+                "chunk_index": 2,
+                "page_number": 2,
+                "section_title": null,
+                "text": "BAB II: PENGAJUAN DAN SYARAT TUGAS AKHIR (SKRIPSI)\nPasal 4: Mahasiswa dapat mendaftar mata kuliah Skripsi apabila telah menempuh minimal 110 SKS\nlulus, memiliki IPK sementara sekurang-kurangnya 2,75, dan telah lulus mata kuliah Metodologi\nPenelitian dengan nilai minimal B.\n\nPasal 5: Pengajuan proposal Skripsi dilakukan melalui Sistem Informasi Akademik paling lambat\nminggu ke-4 pada semester berjalan.",
+                "char_count": 404
+              },
+              "score": 0.9141,
+              "rank": 1
+            },
+            {
+              "chunk": {
+                "chunk_id": "doc_e09a26dd86_c0001",
+                "document_id": "doc_e09a26dd86",
+                "document_title": "peraturan akademik informatika contoh",
+                "chunk_index": 1,
+                "page_number": 1,
+                "section_title": null,
+                "text": "mata kuliah wajib, 20 SKS mata kuliah\npilihan, dan 6 SKS Tugas Akhir (Skripsi).\n\nPasal 2: Masa studi normal Program Sarjana adalah 8 semester (4 tahun), dan batas maksimal masa\nstudi adalah 14 semester (7 tahun) termasuk cuti akademik resmi.\n\nPasal 3: Indeks Prestasi Kumulatif (IPK) minimal untuk dinyatakan lulus Program Sarjana adalah 2,75\ndengan nilai minimal C pada seluruh mata kuliah wajib inti.",
+                "char_count": 402
+              },
+              "score": 0.883,
+              "rank": 2
+            },
+            {
+              "chunk": {
+                "chunk_id": "doc_e09a26dd86_c0000",
+                "document_id": "doc_e09a26dd86",
+                "document_title": "peraturan akademik informatika contoh",
+                "chunk_index": 0,
+                "page_number": 1,
+                "section_title": null,
+                "text": "PERATURAN AKADEMIK PROGRAM SARJANA INFORMATIKA (DOKUMEN CONTOH FASE 2)\nUniversitas Contoh Nusantara ?\n\nTahun Akademik 2026/2027\nBAB I: BEBAN STUDI DAN MASA STUDI\nPasal 1: Beban studi minimal untuk menyelesaikan Program Sarjana (S1) Informatika adalah 144\nSatuan Kredit Semester (SKS), yang terdiri atas 118 SKS mata kuliah wajib, 20 SKS mata kuliah\npilihan, dan 6 SKS Tugas Akhir (Skripsi).",
+                "char_count": 390
+              },
+              "score": 0.8737,
+              "rank": 3
+            }
+          ],
+          "embedding_ms": 26.27,
+          "search_ms": 0.68,
+          "total_retrieval_ms": 26.95
+        },
+        "generation": {
+          "text": "Berdasarkan informasi dalam dokumen referensi:\n\n- **Minimal SKS lulus** untuk mendaftar Skripsi adalah **110 SKS**.\n- **Nilai minimal mata kuliah Metodologi Penelitian** adalah **B**.\n\nInformasi tersebut ditemukan dalam [Sumber 1] dan [Sumber 3].",
+          "finish_reason": "stop",
+          "model_id": "qwen3-1.7b-q4_k_m",
+          "quantization": "Q4_K_M",
+          "engine_name": "llama.cpp-server",
+          "engine_version": "version: 1.1.1-dev (build 13361, commit 96ffc6887)",
+          "config": {
+            "ctx_size": 4096,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed": 42,
+            "threads": 6,
+            "gpu_layers": 0,
+            "disable_thinking": true,
+            "use_mmap": true
+          },
+          "timings": {
+            "model_load_ms": 2350.36,
+            "ttft_ms": 6464.02,
+            "prompt_ms": 6145.9,
+            "prompt_tokens": 771,
+            "prompt_tps": 125.45,
+            "generation_ms": 5086.02,
+            "completion_tokens": 76,
+            "generation_tps": 14.75,
+            "total_ms": 11569.94
+          },
+          "resources": {
+            "sample_count": 83,
+            "duration_ms": 11648.08,
+            "system_cpu_mean_percent": 73.88,
+            "system_cpu_peak_percent": 98.0,
+            "system_ram_mean_mb": 14580.29,
+            "system_ram_peak_mb": 14600.34,
+            "backend_rss_mean_mb": 1244.06,
+            "backend_rss_peak_mb": 1244.13,
+            "inference_pid": 7976,
+            "inference_rss_mean_mb": 2306.28,
+            "inference_rss_peak_mb": 2310.63,
+            "inference_cpu_mean_percent": 568.57,
+            "inference_cpu_peak_percent": 675.0,
+            "gpu_utilization_mean_percent": null,
+            "gpu_vram_peak_mb": null,
+            "measurement_notes": "Process RSS measured via psutil (WorkingSet on Windows, RSS on Linux). System RAM includes OS page cache; memory-mapped GGUF weights may appear in RSS."
+          }
+        },
+        "end_to_end_ms": 11678.37
+      }
+    },
+    {
+      "tag": "table_docx",
+      "question": "Berapa biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi?",
+      "rag_disabled": {
+        "question": "Berapa biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi?",
+        "answer": "Biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi tidak diatur secara eksplisit dalam peraturan resmi universitas. Namun, biasanya, biaya herregistrasi (atau biaya registrasi) untuk mahasiswa yang mengambil cuti akademik resmi tidak dihitung atau dikenakan, karena mereka tidak lagi mengikuti proses registrasi akademik. Jadi, tidak ada biaya herregistrasi yang dikenakan.",
+        "rag_enabled": false,
+        "citations": [],
+        "retrieval": null,
+        "generation": {
+          "text": "Biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi tidak diatur secara eksplisit dalam peraturan resmi universitas. Namun, biasanya, biaya herregistrasi (atau biaya registrasi) untuk mahasiswa yang mengambil cuti akademik resmi tidak dihitung atau dikenakan, karena mereka tidak lagi mengikuti proses registrasi akademik. Jadi, tidak ada biaya herregistrasi yang dikenakan.",
+          "finish_reason": "stop",
+          "model_id": "qwen3-1.7b-q4_k_m",
+          "quantization": "Q4_K_M",
+          "engine_name": "llama.cpp-server",
+          "engine_version": "version: 1.1.1-dev (build 13361, commit 96ffc6887)",
+          "config": {
+            "ctx_size": 4096,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed": 42,
+            "threads": 6,
+            "gpu_layers": 0,
+            "disable_thinking": true,
+            "use_mmap": true
+          },
+          "timings": {
+            "model_load_ms": 2350.36,
+            "ttft_ms": 567.84,
+            "prompt_ms": 241.84,
+            "prompt_tokens": 28,
+            "prompt_tps": 115.78,
+            "generation_ms": 5633.22,
+            "completion_tokens": 107,
+            "generation_tps": 18.82,
+            "total_ms": 6203.91
+          },
+          "resources": {
+            "sample_count": 46,
+            "duration_ms": 6272.39,
+            "system_cpu_mean_percent": 64.37,
+            "system_cpu_peak_percent": 79.5,
+            "system_ram_mean_mb": 14618.66,
+            "system_ram_peak_mb": 14640.91,
+            "backend_rss_mean_mb": 1244.17,
+            "backend_rss_peak_mb": 1244.17,
+            "inference_pid": 7976,
+            "inference_rss_mean_mb": 2374.39,
+            "inference_rss_peak_mb": 2380.55,
+            "inference_cpu_mean_percent": 563.11,
+            "inference_cpu_peak_percent": 976.6,
+            "gpu_utilization_mean_percent": null,
+            "gpu_vram_peak_mb": null,
+            "measurement_notes": "Process RSS measured via psutil (WorkingSet on Windows, RSS on Linux). System RAM includes OS page cache; memory-mapped GGUF weights may appear in RSS."
+          }
+        },
+        "end_to_end_ms": 6272.84
+      },
+      "rag_enabled": {
+        "question": "Berapa biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi?",
+        "answer": "Biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi adalah Rp 250.000 per semester. Ini sesuai dengan ketentuan dalam [Sumber 1].",
+        "rag_enabled": true,
+        "citations": [
+          {
+            "citation_index": 1,
+            "document_id": "doc_6f240c7ac4",
+            "document_title": "prosedur cuti akademik contoh",
+            "chunk_id": "doc_6f240c7ac4_c0001",
+            "page_number": null,
+            "section_title": "Ketentuan Biaya Administrasi Cuti",
+            "score": 0.8942,
+            "excerpt": "Status Mahasiswa | Biaya Herregistrasi | Keterangan Cuti Resmi | Rp 250.000 per semester | Wajib lapor sebelum batas waktu Mangkir (Tanpa Izin) | 100% UKT semester berjalan | Tetap dihitung dalam masa studi"
+          },
+          {
+            "citation_index": 2,
+            "document_id": "doc_6f240c7ac4",
+            "document_title": "prosedur cuti akademik contoh",
+            "chunk_id": "doc_6f240c7ac4_c0000",
+            "page_number": null,
+            "section_title": "Prosedur Pengajuan Cuti Akademik",
+            "score": 0.8696,
+            "excerpt": "Mahasiswa aktif yang telah menyelesaikan minimal 2 semester dapat mengajukan cuti akademik paling lama 2 semester berturut-turut atau maksimal 4 semester secara kumulatif selama masa studi.  Permohonan cuti akademik harus diajukan maksim..."
+          },
+          {
+            "citation_index": 3,
+            "document_id": "doc_e09a26dd86",
+            "document_title": "peraturan akademik informatika contoh",
+            "chunk_id": "doc_e09a26dd86_c0001",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.8499,
+            "excerpt": "mata kuliah wajib, 20 SKS mata kuliah pilihan, dan 6 SKS Tugas Akhir (Skripsi).  Pasal 2: Masa studi normal Program Sarjana adalah 8 semester (4 tahun), dan batas maksimal masa studi adalah 14 semester (7 tahun) termasuk cuti akademik re..."
+          }
+        ],
+        "retrieval": {
+          "query": "Berapa biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi?",
+          "chunks": [
+            {
+              "chunk": {
+                "chunk_id": "doc_6f240c7ac4_c0001",
+                "document_id": "doc_6f240c7ac4",
+                "document_title": "prosedur cuti akademik contoh",
+                "chunk_index": 1,
+                "page_number": null,
+                "section_title": "Ketentuan Biaya Administrasi Cuti",
+                "text": "Status Mahasiswa | Biaya Herregistrasi | Keterangan\nCuti Resmi | Rp 250.000 per semester | Wajib lapor sebelum batas waktu\nMangkir (Tanpa Izin) | 100% UKT semester berjalan | Tetap dihitung dalam masa studi",
+                "char_count": 206
+              },
+              "score": 0.8942,
+              "rank": 1
+            },
+            {
+              "chunk": {
+                "chunk_id": "doc_6f240c7ac4_c0000",
+                "document_id": "doc_6f240c7ac4",
+                "document_title": "prosedur cuti akademik contoh",
+                "chunk_index": 0,
+                "page_number": null,
+                "section_title": "Prosedur Pengajuan Cuti Akademik",
+                "text": "Mahasiswa aktif yang telah menyelesaikan minimal 2 semester dapat mengajukan cuti akademik paling lama 2 semester berturut-turut atau maksimal 4 semester secara kumulatif selama masa studi.\n\nPermohonan cuti akademik harus diajukan maksimal 14 hari kalender sebelum perkuliahan semester baru dimulai, dengan melampirkan persetujuan Dosen Pembimbing Akademik (DPA) dan surat bebas tanggungan perpustakaan.",
+                "char_count": 403
+              },
+              "score": 0.8696,
+              "rank": 2
+            },
+            {
+              "chunk": {
+                "chunk_id": "doc_e09a26dd86_c0001",
+                "document_id": "doc_e09a26dd86",
+                "document_title": "peraturan akademik informatika contoh",
+                "chunk_index": 1,
+                "page_number": 1,
+                "section_title": null,
+                "text": "mata kuliah wajib, 20 SKS mata kuliah\npilihan, dan 6 SKS Tugas Akhir (Skripsi).\n\nPasal 2: Masa studi normal Program Sarjana adalah 8 semester (4 tahun), dan batas maksimal masa\nstudi adalah 14 semester (7 tahun) termasuk cuti akademik resmi.\n\nPasal 3: Indeks Prestasi Kumulatif (IPK) minimal untuk dinyatakan lulus Program Sarjana adalah 2,75\ndengan nilai minimal C pada seluruh mata kuliah wajib inti.",
+                "char_count": 402
+              },
+              "score": 0.8499,
+              "rank": 3
+            }
+          ],
+          "embedding_ms": 18.47,
+          "search_ms": 0.11,
+          "total_retrieval_ms": 18.58
+        },
+        "generation": {
+          "text": "Biaya herregistrasi bagi mahasiswa yang mengambil cuti akademik resmi adalah Rp 250.000 per semester. Ini sesuai dengan ketentuan dalam [Sumber 1].",
+          "finish_reason": "stop",
+          "model_id": "qwen3-1.7b-q4_k_m",
+          "quantization": "Q4_K_M",
+          "engine_name": "llama.cpp-server",
+          "engine_version": "version: 1.1.1-dev (build 13361, commit 96ffc6887)",
+          "config": {
+            "ctx_size": 4096,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed": 42,
+            "threads": 6,
+            "gpu_layers": 0,
+            "disable_thinking": true,
+            "use_mmap": true
+          },
+          "timings": {
+            "model_load_ms": 2350.36,
+            "ttft_ms": 4007.17,
+            "prompt_ms": 3632.64,
+            "prompt_tokens": 461,
+            "prompt_tps": 126.9,
+            "generation_ms": 2919.67,
+            "completion_tokens": 46,
+            "generation_tps": 15.41,
+            "total_ms": 6927.2
+          },
+          "resources": {
+            "sample_count": 51,
+            "duration_ms": 6993.43,
+            "system_cpu_mean_percent": 69.62,
+            "system_cpu_peak_percent": 87.2,
+            "system_ram_mean_mb": 14549.06,
+            "system_ram_peak_mb": 14611.56,
+            "backend_rss_mean_mb": 1236.0,
+            "backend_rss_peak_mb": 1236.0,
+            "inference_pid": 7976,
+            "inference_rss_mean_mb": 2317.39,
+            "inference_rss_peak_mb": 2380.55,
+            "inference_cpu_mean_percent": 553.47,
+            "inference_cpu_peak_percent": 675.0,
+            "gpu_utilization_mean_percent": null,
+            "gpu_vram_peak_mb": null,
+            "measurement_notes": "Process RSS measured via psutil (WorkingSet on Windows, RSS on Linux). System RAM includes OS page cache; memory-mapped GGUF weights may appear in RSS."
+          }
+        },
+        "end_to_end_ms": 7013.67
+      }
+    },
+    {
+      "tag": "unanswerable",
+      "question": "Berapa kuota penerima beasiswa KIP-Kuliah untuk jurusan Informatika tahun 2026?",
+      "rag_disabled": {
+        "question": "Berapa kuota penerima beasiswa KIP-Kuliah untuk jurusan Informatika tahun 2026?",
+        "answer": "Kuota beasiswa KIP-Kuliah untuk jurusan Informatika tahun 2026 belum diumumkan secara resmi oleh pihak terkait. Informasi tentang kuota biasanya diumumkan oleh universitas atau lembaga pendidikan setempat sebelumnya, dan mungkin tergantung pada kebijakan tahunan dan jumlah calon peserta yang dinyatakan. Jika Anda ingin mendapatkan informasi terbaru, silakan menghubungi universitas atau lembaga pendidikan yang menyelenggarakan program tersebut.",
+        "rag_enabled": false,
+        "citations": [],
+        "retrieval": null,
+        "generation": {
+          "text": "Kuota beasiswa KIP-Kuliah untuk jurusan Informatika tahun 2026 belum diumumkan secara resmi oleh pihak terkait. Informasi tentang kuota biasanya diumumkan oleh universitas atau lembaga pendidikan setempat sebelumnya, dan mungkin tergantung pada kebijakan tahunan dan jumlah calon peserta yang dinyatakan. Jika Anda ingin mendapatkan informasi terbaru, silakan menghubungi universitas atau lembaga pendidikan yang menyelenggarakan program tersebut.",
+          "finish_reason": "stop",
+          "model_id": "qwen3-1.7b-q4_k_m",
+          "quantization": "Q4_K_M",
+          "engine_name": "llama.cpp-server",
+          "engine_version": "version: 1.1.1-dev (build 13361, commit 96ffc6887)",
+          "config": {
+            "ctx_size": 4096,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed": 42,
+            "threads": 6,
+            "gpu_layers": 0,
+            "disable_thinking": true,
+            "use_mmap": true
+          },
+          "timings": {
+            "model_load_ms": 2350.36,
+            "ttft_ms": 617.65,
+            "prompt_ms": 284.68,
+            "prompt_tokens": 33,
+            "prompt_tps": 115.92,
+            "generation_ms": 7509.9,
+            "completion_tokens": 126,
+            "generation_tps": 16.64,
+            "total_ms": 8127.79
+          },
+          "resources": {
+            "sample_count": 56,
+            "duration_ms": 8199.82,
+            "system_cpu_mean_percent": 72.32,
+            "system_cpu_peak_percent": 100.0,
+            "system_ram_mean_mb": 14615.72,
+            "system_ram_peak_mb": 14686.43,
+            "backend_rss_mean_mb": 1236.48,
+            "backend_rss_peak_mb": 1236.51,
+            "inference_pid": 7976,
+            "inference_rss_mean_mb": 2366.06,
+            "inference_rss_peak_mb": 2370.21,
+            "inference_cpu_mean_percent": 564.69,
+            "inference_cpu_peak_percent": 664.9,
+            "gpu_utilization_mean_percent": null,
+            "gpu_vram_peak_mb": null,
+            "measurement_notes": "Process RSS measured via psutil (WorkingSet on Windows, RSS on Linux). System RAM includes OS page cache; memory-mapped GGUF weights may appear in RSS."
+          }
+        },
+        "end_to_end_ms": 8200.37
+      },
+      "rag_enabled": {
+        "question": "Berapa kuota penerima beasiswa KIP-Kuliah untuk jurusan Informatika tahun 2026?",
+        "answer": "Informasi tidak ditemukan dalam dokumen yang tersedia.",
+        "rag_enabled": true,
+        "citations": [
+          {
+            "citation_index": 1,
+            "document_id": "doc_e09a26dd86",
+            "document_title": "peraturan akademik informatika contoh",
+            "chunk_id": "doc_e09a26dd86_c0001",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.8248,
+            "excerpt": "mata kuliah wajib, 20 SKS mata kuliah pilihan, dan 6 SKS Tugas Akhir (Skripsi).  Pasal 2: Masa studi normal Program Sarjana adalah 8 semester (4 tahun), dan batas maksimal masa studi adalah 14 semester (7 tahun) termasuk cuti akademik re..."
+          },
+          {
+            "citation_index": 2,
+            "document_id": "doc_e09a26dd86",
+            "document_title": "peraturan akademik informatika contoh",
+            "chunk_id": "doc_e09a26dd86_c0000",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.8244,
+            "excerpt": "PERATURAN AKADEMIK PROGRAM SARJANA INFORMATIKA (DOKUMEN CONTOH FASE 2) Universitas Contoh Nusantara ?  Tahun Akademik 2026/2027 BAB I: BEBAN STUDI DAN MASA STUDI Pasal 1: Beban studi minimal untuk menyelesaikan Program Sarjana (S1) Infor..."
+          },
+          {
+            "citation_index": 3,
+            "document_id": "doc_e09a26dd86",
+            "document_title": "peraturan akademik informatika contoh",
+            "chunk_id": "doc_e09a26dd86_c0003",
+            "page_number": 2,
+            "section_title": null,
+            "score": 0.8232,
+            "excerpt": "Sistem Informasi Akademik paling lambat minggu ke-4 pada semester berjalan.  Mahasiswa wajib melaksanakan minimal 8 kali bimbingan tercatat dengan dosen pembimbing utama sebelum mendaftar sidang pendadaran.  Pasal 6: Predikat kelulusan D..."
+          }
+        ],
+        "retrieval": {
+          "query": "Berapa kuota penerima beasiswa KIP-Kuliah untuk jurusan Informatika tahun 2026?",
+          "chunks": [
+            {
+              "chunk": {
+                "chunk_id": "doc_e09a26dd86_c0001",
+                "document_id": "doc_e09a26dd86",
+                "document_title": "peraturan akademik informatika contoh",
+                "chunk_index": 1,
+                "page_number": 1,
+                "section_title": null,
+                "text": "mata kuliah wajib, 20 SKS mata kuliah\npilihan, dan 6 SKS Tugas Akhir (Skripsi).\n\nPasal 2: Masa studi normal Program Sarjana adalah 8 semester (4 tahun), dan batas maksimal masa\nstudi adalah 14 semester (7 tahun) termasuk cuti akademik resmi.\n\nPasal 3: Indeks Prestasi Kumulatif (IPK) minimal untuk dinyatakan lulus Program Sarjana adalah 2,75\ndengan nilai minimal C pada seluruh mata kuliah wajib inti.",
+                "char_count": 402
+              },
+              "score": 0.8248,
+              "rank": 1
+            },
+            {
+              "chunk": {
+                "chunk_id": "doc_e09a26dd86_c0000",
+                "document_id": "doc_e09a26dd86",
+                "document_title": "peraturan akademik informatika contoh",
+                "chunk_index": 0,
+                "page_number": 1,
+                "section_title": null,
+                "text": "PERATURAN AKADEMIK PROGRAM SARJANA INFORMATIKA (DOKUMEN CONTOH FASE 2)\nUniversitas Contoh Nusantara ?\n\nTahun Akademik 2026/2027\nBAB I: BEBAN STUDI DAN MASA STUDI\nPasal 1: Beban studi minimal untuk menyelesaikan Program Sarjana (S1) Informatika adalah 144\nSatuan Kredit Semester (SKS), yang terdiri atas 118 SKS mata kuliah wajib, 20 SKS mata kuliah\npilihan, dan 6 SKS Tugas Akhir (Skripsi).",
+                "char_count": 390
+              },
+              "score": 0.8244,
+              "rank": 2
+            },
+            {
+              "chunk": {
+                "chunk_id": "doc_e09a26dd86_c0003",
+                "document_id": "doc_e09a26dd86",
+                "document_title": "peraturan akademik informatika contoh",
+                "chunk_index": 3,
+                "page_number": 2,
+                "section_title": null,
+                "text": "Sistem Informasi Akademik paling lambat\nminggu ke-4 pada semester berjalan.\n\nMahasiswa wajib melaksanakan minimal 8 kali bimbingan\ntercatat dengan dosen pembimbing utama sebelum mendaftar sidang pendadaran.\n\nPasal 6: Predikat kelulusan Dengan Pujian (Cum Laude) diberikan kepada lulusan dengan IPK\nminimal 3,51, masa studi maksimal 9 semester, tidak pernah mengulang mata kuliah, dan tanpa nilai\nC.",
+                "char_count": 398
+              },
+              "score": 0.8232,
+              "rank": 3
+            }
+          ],
+          "embedding_ms": 24.51,
+          "search_ms": 0.16,
+          "total_retrieval_ms": 24.67
+        },
+        "generation": {
+          "text": "Informasi tidak ditemukan dalam dokumen yang tersedia.",
+          "finish_reason": "stop",
+          "model_id": "qwen3-1.7b-q4_k_m",
+          "quantization": "Q4_K_M",
+          "engine_name": "llama.cpp-server",
+          "engine_version": "version: 1.1.1-dev (build 13361, commit 96ffc6887)",
+          "config": {
+            "ctx_size": 4096,
+            "max_tokens": 256,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed": 42,
+            "threads": 6,
+            "gpu_layers": 0,
+            "disable_thinking": true,
+            "use_mmap": true
+          },
+          "timings": {
+            "model_load_ms": 2350.36,
+            "ttft_ms": 6321.81,
+            "prompt_ms": 5908.55,
+            "prompt_tokens": 539,
+            "prompt_tps": 91.22,
+            "generation_ms": 1209.43,
+            "completion_tokens": 14,
+            "generation_tps": 10.75,
+            "total_ms": 7545.74
+          },
+          "resources": {
+            "sample_count": 51,
+            "duration_ms": 7638.67,
+            "system_cpu_mean_percent": 87.73,
+            "system_cpu_peak_percent": 100.0,
+            "system_ram_mean_mb": 14596.35,
+            "system_ram_peak_mb": 14680.46,
+            "backend_rss_mean_mb": 1236.55,
+            "backend_rss_peak_mb": 1236.61,
+            "inference_pid": 7976,
+            "inference_rss_mean_mb": 2320.35,
+            "inference_rss_peak_mb": 2370.21,
+            "inference_cpu_mean_percent": 493.93,
+            "inference_cpu_peak_percent": 642.7,
+            "gpu_utilization_mean_percent": null,
+            "gpu_vram_peak_mb": null,
+            "measurement_notes": "Process RSS measured via psutil (WorkingSet on Windows, RSS on Linux). System RAM includes OS page cache; memory-mapped GGUF weights may appear in RSS."
+          }
+        },
+        "end_to_end_ms": 7665.35
+      }
+    }
+  ]
+}

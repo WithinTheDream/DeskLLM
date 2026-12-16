@@ -1,0 +1,35 @@
+{
+  "captured_at_utc": "2026-12-16T07:39:16.365036+00:00",
+  "app_version": "0.1.0",
+  "git_commit": null,
+  "os_name": "Windows",
+  "os_release": "10",
+  "os_version": "10.0.26300",
+  "architecture": "AMD64",
+  "python_version": "3.11.9",
+  "cpu_model": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+  "cpu_physical_cores": 6,
+  "cpu_logical_threads": 12,
+  "ram_total_gb": 15.92,
+  "ram_available_gb": 4.98,
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce GTX 1660 SUPER",
+      "vram_total_mb": 6144.0,
+      "vram_used_mb": 2115.0,
+      "driver_version": "610.88",
+      "utilization_percent": 26.0
+    }
+  ],
+  "workspace_disk": {
+    "mount_point": "C:\\",
+    "total_gb": 952.81,
+    "free_gb": 83.99
+  },
+  "installed_packages": {
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "psutil": "7.2.2",
+    "pytest": "8.4.2"
+  }
+}

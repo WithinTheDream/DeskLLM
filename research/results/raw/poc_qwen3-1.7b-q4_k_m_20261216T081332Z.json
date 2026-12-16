@@ -1,0 +1,100 @@
+{
+  "run_type": "phase1_poc",
+  "timestamp_utc": "2026-12-16T08:13:32.244280+00:00",
+  "hardware": {
+    "captured_at_utc": "2026-12-16T08:13:13.967006+00:00",
+    "app_version": "0.1.0",
+    "git_commit": null,
+    "os_name": "Windows",
+    "os_release": "10",
+    "os_version": "10.0.26300",
+    "architecture": "AMD64",
+    "python_version": "3.11.9",
+    "cpu_model": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "cpu_physical_cores": 6,
+    "cpu_logical_threads": 12,
+    "ram_total_gb": 15.92,
+    "ram_available_gb": 4.25,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce GTX 1660 SUPER",
+        "vram_total_mb": 6144.0,
+        "vram_used_mb": 2257.0,
+        "driver_version": "610.88",
+        "utilization_percent": 8.0
+      }
+    ],
+    "workspace_disk": {
+      "mount_point": "C:\\",
+      "total_gb": 952.81,
+      "free_gb": 82.7
+    },
+    "installed_packages": {
+      "pydantic": "2.14.4",
+      "httpx": "0.29.0",
+      "psutil": "7.2.2",
+      "pytest": "8.4.2"
+    }
+  },
+  "model": {
+    "model_id": "qwen3-1.7b-q4_k_m",
+    "display_name": "Qwen3-1.7B-Q4_K_M",
+    "base_checkpoint": "Qwen/Qwen3-1.7B",
+    "quantization": "Q4_K_M",
+    "file_path": "C:\\Users\\istimewa\\Downloads\\THESIS\\models\\Qwen3-1.7B-Q4_K_M.gguf",
+    "file_size_bytes": 1107409472,
+    "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+    "context_length": 32768,
+    "license": "Apache-2.0",
+    "notes": ""
+  },
+  "prompt": "Apa manfaat menjalankan asisten AI secara lokal?",
+  "result": {
+    "text": "Menjalankan asisten AI secara lokal memiliki beberapa manfaat utama:\n\n1. **Keamanan dan Privasi**: Data tidak perlu dikirim ke server luar negeri, sehingga lebih aman dan terjamin privasi pengguna.\n\n2. **Ketersediaan 24/7**: Asisten AI lokal tidak terpengaruh oleh keterbatasan jaringan atau waktu kerja server, sehingga bisa digunakan kapan saja.\n\n3. **Ketahanan Data**: Data yang diolah di lokasi lokal lebih stabil dan tahan terhadap gangguan eksternal seperti kegagalan jaringan atau kebijakan pemerintah.\n\n4. **Kemudahan Pengembangan**: Perusahaan atau pengguna bisa lebih fleksibel dalam mengembangkan dan memperbarui asisten AI sesuai kebutuhan mereka.\n\n5. **Kurangnya Biaya dan Ketergantungan pada Internet**: Tidak memerlukan koneksi internet yang stabil, terutama di wilayah terpencil atau dengan keterbatasan jaringan.\n\nDengan demikian, menjalankan asisten AI secara lokal memberikan keuntungan dalam aspek keamanan, ketersediaan, dan keandalan.",
+    "finish_reason": "stop",
+    "model_id": "qwen3-1.7b-q4_k_m",
+    "quantization": "Q4_K_M",
+    "engine_name": "llama.cpp-server",
+    "engine_version": "version: 1.1.1-dev (build 13361, commit 96ffc6887)",
+    "config": {
+      "ctx_size": 4096,
+      "max_tokens": 512,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 42,
+      "threads": 6,
+      "gpu_layers": 0,
+      "disable_thinking": true,
+      "use_mmap": true
+    },
+    "timings": {
+      "model_load_ms": 1728.98,
+      "ttft_ms": 766.09,
+      "prompt_ms": 465.05,
+      "prompt_tokens": 54,
+      "prompt_tps": 116.12,
+      "generation_ms": 14716.53,
+      "completion_tokens": 271,
+      "generation_tps": 18.35,
+      "total_ms": 15482.8
+    },
+    "resources": {
+      "sample_count": 104,
+      "duration_ms": 15559.89,
+      "system_cpu_mean_percent": 64.08,
+      "system_cpu_peak_percent": 94.8,
+      "system_ram_mean_mb": 13616.73,
+      "system_ram_peak_mb": 14108.49,
+      "backend_rss_mean_mb": 40.29,
+      "backend_rss_peak_mb": 40.43,
+      "inference_pid": 29184,
+      "inference_rss_mean_mb": 2243.55,
+      "inference_rss_peak_mb": 2243.96,
+      "inference_cpu_mean_percent": 576.09,
+      "inference_cpu_peak_percent": 687.5,
+      "gpu_utilization_mean_percent": null,
+      "gpu_vram_peak_mb": null,
+      "measurement_notes": "Process RSS measured via psutil (WorkingSet on Windows, RSS on Linux). System RAM includes OS page cache; memory-mapped GGUF weights may appear in RSS."
+    }
+  }
+}
